@@ -354,6 +354,104 @@
     if (filter) filter.focus();
   });
 
+  // -------------------------------------------------- cursor memory + haunt
+  var trailLayer = document.getElementById("trail");
+  var haunt = document.getElementById("haunt");
+  var hauntClose = document.getElementById("haunt-close");
+  var projectsWindow = document.getElementById("win-projects");
+  var canHover = window.matchMedia
+    ? window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    : true;
+
+  var hauntOpen = false;
+  var lastHaunt = 0;
+  var HAUNT_SPEED = 1.7; // pixels per millisecond
+  var lastPoint = null;
+  var lastDot = { x: -999, y: -999 };
+
+  function addTrail(x, y) {
+    if (!trailLayer) return;
+    if (Math.hypot(x - lastDot.x, y - lastDot.y) < 18) return;
+    lastDot = { x: x, y: y };
+    var dot = document.createElement("span");
+    dot.className = "trail-dot";
+    dot.style.left = x + "px";
+    dot.style.top = y + "px";
+    trailLayer.appendChild(dot);
+    dot.addEventListener("animationend", function () {
+      dot.remove();
+    });
+    while (trailLayer.childElementCount > 40) {
+      trailLayer.firstElementChild.remove();
+    }
+  }
+
+  function openHaunt() {
+    if (!haunt || hauntOpen) return;
+    hauntOpen = true;
+    lastHaunt = Date.now();
+    haunt.hidden = false;
+    haunt.classList.add("is-open");
+    if (hauntClose) hauntClose.focus();
+  }
+
+  function closeHaunt() {
+    if (!haunt || !hauntOpen) return;
+    hauntOpen = false;
+    haunt.classList.remove("is-open");
+    haunt.hidden = true;
+    if (projectsWindow && !projectsWindow.hidden) {
+      projectsWindow.focus({ preventScroll: true });
+    }
+  }
+
+  if (haunt) {
+    haunt.addEventListener("click", function (event) {
+      if (event.target === haunt) closeHaunt();
+    });
+    if (hauntClose) hauntClose.addEventListener("click", closeHaunt);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && hauntOpen) closeHaunt();
+    });
+    haunt.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab") return;
+      var focusables = haunt.querySelectorAll("button, a[href], input");
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  if (!reduceMotion && canHover) {
+    document.addEventListener("pointermove", function (event) {
+      var now = event.timeStamp || 0;
+
+      if (lastPoint && projectsWindow && !projectsWindow.hidden) {
+        var dt = Math.max(1, now - lastPoint.t);
+        var distance = Math.hypot(event.clientX - lastPoint.x, event.clientY - lastPoint.y);
+        var overProjects = projectsWindow.contains(event.target);
+        if (
+          overProjects &&
+          distance / dt > HAUNT_SPEED &&
+          Date.now() - lastHaunt > 6000 &&
+          !hauntOpen
+        ) {
+          openHaunt();
+        }
+      }
+
+      lastPoint = { x: event.clientX, y: event.clientY, t: now };
+      addTrail(event.clientX, event.clientY);
+    });
+  }
+
   // ------------------------------------------------------------------ terminal
   var termOut = document.getElementById("term-out");
   var termForm = document.getElementById("term-form");
@@ -386,7 +484,7 @@
       print("commands: help · ls · open <name> · cat <file> · whoami · ovufetch · date · theme <amber|green> · clear · sudo · exit");
     },
     ls: function () {
-      print("about.txt   projects/   research.log   links.txt   terminal");
+      print("about.txt   projects/   research.log   links.txt   terminal   rig.scene");
       print("projects: " + Object.keys(projectUrls).join("  "));
     },
     open: function (arg) {
@@ -425,7 +523,8 @@
         "     \\  '-'  /       shell   ovsh 1.0",
         "      '-...-'        tools   phishlens atlas toolbox masklog linkclean",
         "                      vendor  0 frameworks",
-        "                      memory  all local"
+        "                      memory  all local",
+        "                      ai      powered by onionvuln"
       ].join("\n"));
     },
     date: function () {

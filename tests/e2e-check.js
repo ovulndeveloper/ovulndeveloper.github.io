@@ -49,7 +49,7 @@ async function boot(page) {
 
   check("boot screen dismissed", await page.locator("#boot").isHidden());
   check("about window opens on boot", await page.locator("#win-about").isVisible());
-  check("five desktop icons", (await page.locator(".desk-icon").count()) === 5);
+  check("six desktop icons", (await page.locator(".desk-icon").count()) === 6);
   check(
     "clock is HH:MM",
     /^\d{2}:\d{2}$/.test((await page.locator("#clock").textContent()).trim()),
@@ -145,6 +145,45 @@ async function boot(page) {
     (await page.evaluate(() => document.activeElement.id)) === "project-filter"
   );
 
+  // Rig scene.
+  await page.locator('.desk-icon[data-open="rig"]').click();
+  check("rig window opens", await page.locator("#win-rig").isVisible());
+  check("rig illustration renders", await page.locator("#win-rig .rig-figure svg").isVisible());
+
+  // Cursor memory trail.
+  await page.mouse.move(300, 200);
+  await page.mouse.move(420, 260, { steps: 4 });
+  await page.mouse.move(540, 320, { steps: 4 });
+  check(
+    "cursor leaves a memory trail",
+    (await page.locator(".trail-dot").count()) > 0,
+    String(await page.locator(".trail-dot").count())
+  );
+  await page.waitForTimeout(1000);
+  check("trail fades", (await page.locator(".trail-dot").count()) === 0);
+
+  // Fast movement over the project index reveals the old house.
+  await page.locator('.desk-icon[data-open="projects"]').click();
+  await page.evaluate(() => {
+    const target = document.querySelector("#win-projects .window-body");
+    const box = target.getBoundingClientRect();
+    const at = (x, y) => new PointerEvent("pointermove", {
+      bubbles: true, clientX: x, clientY: y, pointerType: "mouse"
+    });
+    target.dispatchEvent(at(box.left + 30, box.top + 40));
+    target.dispatchEvent(at(box.left + box.width - 40, box.top + box.height - 40));
+  });
+  await page.waitForTimeout(150);
+  check("fast movement opens the old house", await page.locator("#haunt").isVisible());
+  await page.keyboard.press("Escape");
+  check("escape closes the old house", await page.locator("#haunt").isHidden());
+
+  // Credits.
+  check(
+    "credits name the developer",
+    (await page.locator(".credits").first().textContent()).includes("powered by onionvuln")
+  );
+
   // External links are safe.
   const unsafe = await page.evaluate(() =>
     Array.from(document.querySelectorAll('a[target="_blank"]'))
@@ -191,6 +230,14 @@ async function boot(page) {
     .locator("#win-about")
     .evaluate((el) => getComputedStyle(el).animationName);
   check("reduced motion disables window animation", animation === "none", animation);
+
+  await rpage.mouse.move(200, 200);
+  await rpage.mouse.move(360, 260, { steps: 3 });
+  check(
+    "reduced motion disables the cursor trail",
+    (await rpage.locator(".trail-dot").count()) === 0
+  );
+
   await reduced.close();
 
   await browser.close();

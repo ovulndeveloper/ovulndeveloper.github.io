@@ -19,15 +19,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 OUT = os.path.join(ROOT, "assets")
 
-INK = (11, 10, 8)
-INK_2 = (20, 18, 14)
-LINE = (38, 34, 27)
-TEXT = (236, 231, 222)
-MUTED = (163, 157, 144)
-FAINT = (111, 105, 94)
-AMBER = (217, 164, 65)
-AMBER_DIM = (122, 90, 34)
-AMBER_SOFT = (240, 204, 134)
+INK = (10, 6, 6)
+INK_2 = (18, 14, 14)
+LINE = (42, 26, 26)
+TEXT = (239, 233, 225)
+MUTED = (171, 159, 152)
+FAINT = (119, 106, 99)
+BLOOD = (200, 67, 58)
+BLOOD_DIM = (107, 33, 29)
+BLOOD_SOFT = (238, 154, 144)
 CLAY = (201, 106, 74)
 SAGE = (143, 168, 146)
 
@@ -49,7 +49,7 @@ def gradient(size: int) -> Image.Image:
         for x in range(grid):
             t = (x + y) / (2 * (grid - 1))
             pixel[x, y] = tuple(
-                round(a + (b - a) * t) for a, b in zip((12, 11, 9), (25, 21, 16))
+                round(a + (b - a) * t) for a, b in zip((11, 6, 6), (26, 13, 13))
             )
     return small.resize((size, size), Image.BICUBIC)
 
@@ -78,7 +78,7 @@ def render_icon(px: int) -> Image.Image:
         box(256, 256, 170),
         start=start + gap / 2,
         end=start + 360 - gap / 2,
-        fill=AMBER,
+        fill=BLOOD,
         width=max(1, round(16 * s)),
     )
 
@@ -87,7 +87,7 @@ def render_icon(px: int) -> Image.Image:
         (256, 56, 256, 72), (256, 440, 256, 456),
         (56, 256, 72, 256), (440, 256, 456, 256),
     ):
-        draw.line((x1 * s, y1 * s, x2 * s, y2 * s), fill=AMBER, width=max(1, round(8 * s)))
+        draw.line((x1 * s, y1 * s, x2 * s, y2 * s), fill=BLOOD, width=max(1, round(8 * s)))
 
     # Middle dashed layer: sample the circle.
     for step in range(72):
@@ -97,14 +97,14 @@ def render_icon(px: int) -> Image.Image:
         theta = math.radians(angle)
         cx = 256 + 118 * math.cos(theta)
         cy = 256 + 118 * math.sin(theta)
-        draw.ellipse(box(cx, cy, 3.5), fill=AMBER_DIM)
+        draw.ellipse(box(cx, cy, 3.5), fill=BLOOD_DIM)
 
     # Inner arc.
     draw.arc(
         box(256, 256, 78),
         start=-36,
         end=184,
-        fill=AMBER_SOFT,
+        fill=BLOOD_SOFT,
         width=max(1, round(5 * s)),
     )
 
@@ -123,7 +123,7 @@ def render_icon(px: int) -> Image.Image:
             )
 
     # Iris.
-    draw.ellipse(box(256, 256, 40), fill=AMBER)
+    draw.ellipse(box(256, 256, 40), fill=BLOOD)
     draw.ellipse(box(256, 256, 16), fill=INK)
     draw.ellipse(box(248, 247, 5), fill=(247, 230, 191))
 
@@ -160,7 +160,7 @@ def render_og(width: int = 1200, height: int = 630) -> Image.Image:
     card.paste(icon, (92, 90), icon)
 
     draw.text((268, 88), "OnionVuln", font=font("DejaVuSerif-Bold.ttf", 64), fill=TEXT)
-    tracked(draw, (274, 164), "INDEPENDENT DEVELOPER / APT-6", font("DejaVuSansMono.ttf", 19), AMBER, 3)
+    tracked(draw, (274, 164), "INDEPENDENT DEVELOPER / APT-6", font("DejaVuSansMono.ttf", 19), BLOOD, 3)
 
     draw.text(
         (92, 282),
@@ -172,7 +172,7 @@ def render_og(width: int = 1200, height: int = 630) -> Image.Image:
         (92, 340),
         "and given away.",
         font=font("DejaVuSerif-BoldItalic.ttf", 50),
-        fill=AMBER_SOFT,
+        fill=BLOOD_SOFT,
     )
     draw.text(
         (94, 414),
@@ -194,7 +194,7 @@ def render_og(width: int = 1200, height: int = 630) -> Image.Image:
 
     draw.line((92, 556, width - 92, 556), fill=LINE, width=2)
     draw.text(
-        (92, 574), "ovulndeveloper.github.io", font=font("DejaVuSansMono.ttf", 22), fill=AMBER
+        (92, 574), "ovulndeveloper.github.io", font=font("DejaVuSansMono.ttf", 22), fill=BLOOD
     )
     draw.ellipse((width - 330, 582, width - 322, 590), fill=SAGE)
     draw.text(
