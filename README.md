@@ -1,7 +1,7 @@
 # ovulndeveloper.github.io
 
 The OnionVuln portfolio and research notes, served at
-**https://ovulndeveloper.github.io/** from `main` / `docs`.
+**https://ovulndeveloper.github.io/** from `main` (repository root).
 
 - Hand-written HTML, CSS and JavaScript. No framework, no build step.
 - No external fonts, scripts, trackers or third-party requests.
@@ -12,7 +12,7 @@ The OnionVuln portfolio and research notes, served at
 
 ```bash
 python3 scripts/check_site.py           # static checks
-python3 -m http.server 8080 --directory docs
+python3 -m http.server 8080
 # → http://localhost:8080/
 
 # browser checks (Playwright + Chromium)
@@ -23,9 +23,9 @@ BASE=http://127.0.0.1:8080/ node tests/e2e-check.js
 
 | Path | Purpose |
 | --- | --- |
-| `docs/index.html` | The portfolio |
-| `docs/assets/style.css` | Design system and layout |
-| `docs/assets/app.js` | Navigation, scroll reveals |
+| `index.html` | The portfolio |
+| `assets/style.css` | Design system and layout |
+| `assets/app.js` | Navigation, scroll reveals |
 | `scripts/make_brand.py` | Draws the mark and OG card |
 | `scripts/check_site.py` | Asset, link, CSP and DOM checks |
 | `tests/e2e-check.js` | Desktop and mobile browser checks |

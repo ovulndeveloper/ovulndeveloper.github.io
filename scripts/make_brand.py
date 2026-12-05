@@ -3,7 +3,7 @@
 
 Every shape is authored here as explicit geometry (circles, arcs, ticks).
 No generative model, stock art or traced bitmap is involved. The SVG marks in
-docs/assets/ use the same coordinates.
+assets/ use the same coordinates.
 
 Run: python3 scripts/make_brand.py
 """
@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-OUT = os.path.join(ROOT, "docs", "assets")
+OUT = os.path.join(ROOT, "assets")
 
 INK = (11, 10, 8)
 INK_2 = (20, 18, 14)

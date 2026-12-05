@@ -21,7 +21,7 @@ from typing import List, Set
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-DOCS = os.path.join(ROOT, "docs")
+DOCS = ROOT
 
 problems: List[str] = []
 
@@ -45,20 +45,20 @@ def png_size(path: str) -> tuple:
 
 def check_required() -> None:
     required = [
-        "docs/index.html",
-        "docs/404.html",
-        "docs/manifest.webmanifest",
-        "docs/robots.txt",
-        "docs/sitemap.xml",
-        "docs/assets/app.js",
-        "docs/assets/style.css",
-        "docs/assets/logo.svg",
-        "docs/assets/favicon.svg",
-        "docs/assets/favicon-32.png",
-        "docs/assets/icon-192.png",
-        "docs/assets/icon-512.png",
-        "docs/assets/apple-touch-icon.png",
-        "docs/assets/og.png",
+        "index.html",
+        "404.html",
+        "manifest.webmanifest",
+        "robots.txt",
+        "sitemap.xml",
+        "assets/app.js",
+        "assets/style.css",
+        "assets/logo.svg",
+        "assets/favicon.svg",
+        "assets/favicon-32.png",
+        "assets/icon-192.png",
+        "assets/icon-512.png",
+        "assets/apple-touch-icon.png",
+        "assets/og.png",
         "scripts/make_brand.py",
         "tests/e2e-check.js",
         "README.md",

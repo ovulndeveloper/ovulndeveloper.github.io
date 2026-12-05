@@ -1,7 +1,7 @@
 /*
  * Browser end-to-end checks for the OnionVuln portfolio.
  *
- *   python3 -m http.server 8080 --directory docs &
+ *   python3 -m http.server 8080 &
  *   BASE=http://127.0.0.1:8080/ node tests/e2e-check.js
  *
  * Needs Playwright with Chromium. PLAYWRIGHT_PATH can point at an existing
