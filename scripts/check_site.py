@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Static checks for the OnionVuln portfolio site.
+"""Static checks for the OnionVuln 3D workstation.
 
-Verifies required files, metadata, manifest, that no page loads an external
-resource, that the JS avoids network/storage APIs, that every SVG symbol used
-is defined, that every internal anchor resolves, and that a reduced-motion
+Verifies required files, metadata, the manifest, that no page loads an external
+resource, that the JS avoids network/storage APIs, that every DOM id used by
+app.js exists, that Three.js is vendored locally, and that a reduced-motion
 rule exists.
 
     python3 scripts/check_site.py
@@ -15,7 +15,6 @@ import json
 import os
 import re
 import struct
-import sys
 import xml.etree.ElementTree as ET
 from typing import List, Set
 
@@ -51,7 +50,10 @@ def check_required() -> None:
         "robots.txt",
         "sitemap.xml",
         "assets/app.js",
+        "assets/room.js",
         "assets/style.css",
+        "assets/vendor/three/three.module.min.js",
+        "assets/vendor/three/LICENSE",
         "assets/logo.svg",
         "assets/favicon.svg",
         "assets/favicon-32.png",
@@ -81,12 +83,18 @@ def check_html() -> None:
         ('http-equiv="Content-Security-Policy"', "content security policy"),
         ('rel="manifest"', "manifest link"),
         ('class="skip"', "skip link"),
-        ('id="desktop"', "desktop root"),
+        ('id="scene"', "WebGL canvas"),
+        ('id="labels"', "3D hotspot layer"),
         ('id="boot"', "boot screen"),
-        ('id="start-button"', "start button"),
-        ('id="task-windows"', "taskbar windows"),
+        ('id="scrim"', "modal scrim"),
+        ('id="fallback"', "text mode"),
         ('id="term-input"', "terminal input"),
         ('id="project-filter"', "project filter"),
+        ('data-window="about"', "about window"),
+        ('data-window="projects"', "projects window"),
+        ('data-window="research"', "research window"),
+        ('data-window="terminal"', "terminal window"),
+        ('data-window="links"', "links window"),
         ('<noscript>', "no-JS fallback"),
     ):
         if needle not in html:
@@ -117,19 +125,12 @@ def check_html() -> None:
         elif not os.path.isfile(os.path.join(DOCS, value)):
             fail(f"index.html references missing asset: {value}")
 
-    symbols = set(re.findall(r'<symbol id="([^"]+)"', html))
-    used = set(re.findall(r'<use href="#([^"]+)"', html))
-    missing = sorted(used - symbols)
-    if missing:
-        fail("index.html uses undefined symbols: " + ", ".join(missing))
-
     ids = set(re.findall(r'\bid="([^"]+)"', html))
     anchors = set(re.findall(r'href="#([^"]+)"', html))
     dangling = sorted(anchors - ids)
     if dangling:
         fail("index.html has anchors with no target: " + ", ".join(dangling))
 
-    # External project links must exist and be safe.
     for match in re.finditer(r'<a [^>]*href="(https?://[^"]+)"[^>]*>', html):
         tag, url = match.group(0), match.group(1)
         if 'target="_blank"' in tag and "noopener" not in tag:
@@ -145,18 +146,33 @@ def check_html() -> None:
         if expected not in html:
             fail(f"index.html is missing the link {expected}")
 
+    anchors_404 = set(re.findall(r'href="#([^"]+)"', read(os.path.join(DOCS, "404.html"))))
+    if anchors_404:
+        fail("404.html should not use in-page anchors")
+
 
 def check_offline() -> None:
-    app = read(os.path.join(DOCS, "assets", "app.js"))
-    for banned in (
-        "localStorage", "sessionStorage", "document.cookie",
-        "sendBeacon", "WebSocket", "eval(", "new Function(",
-        "XMLHttpRequest", "innerHTML",
-    ):
-        if banned in app:
-            fail(f"app.js uses banned API: {banned}")
-    if re.search(r"\bfetch\s*\(", app):
-        fail("app.js must not fetch anything")
+    for name in ("app.js", "room.js"):
+        source = read(os.path.join(DOCS, "assets", name))
+        for banned in (
+            "localStorage", "sessionStorage", "document.cookie",
+            "sendBeacon", "WebSocket", "eval(", "new Function(",
+            "XMLHttpRequest", "innerHTML",
+        ):
+            if banned in source:
+                fail(f"{name} uses banned API: {banned}")
+        if re.search(r"\bfetch\s*\(", source):
+            fail(f"{name} must not fetch anything")
+
+    room = read(os.path.join(DOCS, "assets", "room.js"))
+    if 'from "./vendor/three/three.module.min.js"' not in room:
+        fail("room.js must import the vendored Three.js build")
+
+    vendor = read(os.path.join(DOCS, "assets", "vendor", "three", "three.module.min.js"))
+    if "SPDX-License-Identifier: MIT" not in vendor[:400]:
+        fail("vendored Three.js is missing its MIT license header")
+    if "Copyright 2010-2023 Three.js Authors" not in vendor[:400]:
+        fail("vendored Three.js is missing its copyright header")
 
     css = read(os.path.join(DOCS, "assets", "style.css"))
     if "@import" in css:
@@ -179,6 +195,10 @@ def check_ids() -> None:
     missing = sorted(used - present)
     if missing:
         fail("app.js references missing DOM ids: " + ", ".join(missing))
+
+    for anchor in ("about", "projects", "research", "terminal", "links"):
+        if f'data-anchor="{anchor}"' not in html:
+            fail(f"hotspot anchor missing: {anchor}")
 
 
 def check_manifest() -> None:
@@ -229,7 +249,7 @@ def main() -> int:
             print("  - " + problem)
         return 1
 
-    print("site ok: assets, metadata, manifest, icons, CSP, anchors, DOM wiring and offline guarantees")
+    print("site ok: assets, metadata, manifest, icons, CSP, anchors, DOM wiring, vendored Three.js and offline guarantees")
     return 0
 
 

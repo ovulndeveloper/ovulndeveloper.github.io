@@ -29,546 +29,250 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip" href="#desktop">Skip to desktop</a>
+  <a class="skip" href="#fallback">Skip to text content</a>
 
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-file" viewBox="0 0 24 24">
-        <path d="M6 2.8h7.2L19 8.6v12.6H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-        <path d="M13 2.8v6h6M9 13h7M9 16.4h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-      </symbol>
-      <symbol id="i-folder" viewBox="0 0 24 24">
-        <path d="M3 6.2h6l2 2.2h10v11.4H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-        <path d="M3 9.6h18" fill="none" stroke="currentColor" stroke-width="1.4"></path>
-      </symbol>
-      <symbol id="i-compass" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
-        <path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
-        <circle cx="12" cy="12" r="1" fill="currentColor"></circle>
-      </symbol>
-      <symbol id="i-terminal" viewBox="0 0 24 24">
-        <rect x="2.8" y="4.2" width="18.4" height="15.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
-        <path d="m6.8 9.4 3 2.8-3 2.8M12.6 15.4h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-link" viewBox="0 0 24 24">
-        <path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.24 4.24 0 0 0-6-6l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-        <path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.24 4.24 0 0 0 6 6l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-      </symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24">
-        <path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-dot" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
-      </symbol>
-      <symbol id="i-pc" viewBox="0 0 24 24">
-        <rect x="2.8" y="3.8" width="18.4" height="12.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
-        <path d="M9 20.2h6M12 16.4v3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-        <path d="M6.4 7.4h5.2M6.4 10.6h8.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
-      </symbol>
-    </defs>
-  </svg>
-
-  <!-- ------------------------------------------------------------- boot -->
   <div class="boot" id="boot" aria-hidden="true">
     <div class="boot-inner">
       <p class="boot-mark">OV<span>.</span></p>
-      <p class="boot-sub">ONIONVULN SYSTEMS · BIOS v1.0 · apt-6</p>
+      <p class="boot-sub">ONIONVULN SYSTEMS · 3D WORKSTATION · apt-6</p>
       <div class="boot-log" id="boot-log"></div>
       <div class="boot-bar"><span></span></div>
       <p class="boot-hint">click or press any key to skip</p>
     </div>
   </div>
 
-  <!-- ---------------------------------------------------------- desktop -->
-  <div class="desktop" id="desktop">
-    <div class="wallpaper" aria-hidden="true">
-      <div class="wall-glow"></div>
-      <div class="wall-grid"></div>
-      <div class="wall-mark">OV<span>.</span></div>
-      <p class="wall-note">NO TELEMETRY<br>ALL LOCAL<br>ALWAYS FREE</p>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="hud hud-top">
+    <a class="brand" id="brand" href="#" aria-label="OnionVuln, reset the view">
+      <span class="brand-mark" aria-hidden="true">OV<span>.</span></span>
+      <span class="brand-name">OnionVuln</span>
+    </a>
+    <p class="hud-status"><span class="live-dot" aria-hidden="true"></span> 3D workstation · local render</p>
+    <div class="hud-actions">
+      <button class="hud-btn" id="text-mode" type="button" aria-pressed="false" aria-controls="fallback">text mode</button>
     </div>
+  </header>
 
-    <div class="desk-icons" id="desk-icons" aria-label="Desktop">
-      <button class="desk-icon" type="button" data-open="about">
-        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-file"></use></svg>
-        <span>about.txt</span>
-      </button>
-      <button class="desk-icon" type="button" data-open="projects">
-        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-folder"></use></svg>
-        <span>projects/</span>
-      </button>
-      <button class="desk-icon" type="button" data-open="research">
-        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-compass"></use></svg>
-        <span>research.log</span>
-      </button>
-      <button class="desk-icon" type="button" data-open="terminal">
-        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-terminal"></use></svg>
-        <span>terminal</span>
-      </button>
-      <button class="desk-icon" type="button" data-open="links">
-        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-link"></use></svg>
-        <span>links.txt</span>
-      </button>
-      <button class="desk-icon" type="button" data-open="rig">
-        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-pc"></use></svg>
-        <span>rig.scene</span>
-      </button>
-    </div>
-
-    <div class="windows" id="windows">
-
-      <!-- about -->
-      <section class="window" id="win-about" data-window="about" data-title="about.txt" role="dialog" aria-labelledby="t-about" tabindex="-1" hidden>
-        <header class="titlebar">
-          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-file"></use></svg>
-          <h2 class="t-title" id="t-about">about.txt</h2>
-          <div class="t-controls">
-            <button type="button" data-action="minimize" aria-label="Minimise about">–</button>
-            <button type="button" data-action="maximize" aria-label="Maximise about">□</button>
-            <button type="button" data-action="close" aria-label="Close about">×</button>
-          </div>
-        </header>
-        <div class="window-body about-body">
-          <p class="file-meta">// about.txt · edited 2026</p>
-          <h2 class="win-h">OnionVuln<span class="amber">.</span></h2>
-          <p class="lead">Independent developer. I find what is valuable on the internet and give it away free on GitHub.</p>
-          <p>I build small, focused, defensive software for people who handle sensitive data: tools that run where your data already is, do one job well, and show their working.</p>
-          <p>My work runs from desktop applications to browser-based security utilities, published under <a href="https://github.com/apt-6">OnionVuln-Ai</a>. Everything here is original work.</p>
-          <dl class="facts">
-            <div><dt>handle</dt><dd>ovulndeveloper</dd></div>
-            <div><dt>org</dt><dd>apt-6 / OnionVuln-Ai</dd></div>
-            <div><dt>focus</dt><dd>security tooling · desktop apps</dd></div>
-            <div><dt>license</dt><dd>open source · free to use</dd></div>
-          </dl>
-          <p class="credits">ovulndeveloper · onionvuln · ai powered by onionvuln</p>
-        </div>
-      </section>
-
-      <!-- projects -->
-      <section class="window" id="win-projects" data-window="projects" data-title="projects/" role="dialog" aria-labelledby="t-projects" tabindex="-1" hidden>
-        <header class="titlebar">
-          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-folder"></use></svg>
-          <h2 class="t-title" id="t-projects">projects/</h2>
-          <div class="t-controls">
-            <button type="button" data-action="minimize" aria-label="Minimise projects">–</button>
-            <button type="button" data-action="maximize" aria-label="Maximise projects">□</button>
-            <button type="button" data-action="close" aria-label="Close projects">×</button>
-          </div>
-        </header>
-        <div class="window-body">
-          <div class="filter-bar">
-            <label class="filter-label" for="project-filter">filter</label>
-            <input id="project-filter" type="text" placeholder="phish, atlas, cli, python…" autocomplete="off" spellcheck="false">
-            <span class="filter-count" id="filter-count" aria-live="polite"></span>
-          </div>
-
-          <ul class="project-index" id="project-index">
-            <li class="project" data-search="phishlens url threat inspector phishing web tool javascript">
-              <div class="pi-head"><span class="pi-num">01</span><a class="pi-name" href="https://apt-6.github.io/phishlens/">PHISHLENS</a><span class="pi-tag">web tool</span></div>
-              <p class="pi-desc">URL threat inspector: lookalike hosts, typosquats, userinfo tricks, batch mode.</p>
-              <p class="pi-links"><a href="https://apt-6.github.io/phishlens/">site ↗</a><a href="https://github.com/apt-6/phishlens">source</a></p>
-            </li>
-            <li class="project" data-search="atlas directory osint threat intelligence dark web privacy search python javascript">
-              <div class="pi-head"><span class="pi-num">02</span><a class="pi-name" href="https://apt-6.github.io/atlas/">ATLAS</a><span class="pi-tag">directory</span></div>
-              <p class="pi-desc">Searchable index of OSINT, threat-intelligence and privacy resources, with reviewed submissions.</p>
-              <p class="pi-links"><a href="https://apt-6.github.io/atlas/">site ↗</a><a href="https://github.com/apt-6/atlas">source</a></p>
-            </li>
-            <li class="project" data-search="toolbox masklog linkclean jsonfmt passgen privacy web tool javascript">
-              <div class="pi-head"><span class="pi-num">03</span><a class="pi-name" href="https://apt-6.github.io/tools/">TOOLBOX</a><span class="pi-tag">web tools</span></div>
-              <p class="pi-desc">masklog, linkclean, jsonfmt and passgen in one page. Nothing is uploaded.</p>
-              <p class="pi-links"><a href="https://apt-6.github.io/tools/">site ↗</a><a href="https://github.com/apt-6/tools">source</a></p>
-            </li>
-            <li class="project" data-search="masklog cli python secrets pii logs">
-              <div class="pi-head"><span class="pi-num">04</span><a class="pi-name" href="https://github.com/apt-6/masklog">MASKLOG</a><span class="pi-tag">cli</span></div>
-              <p class="pi-desc">Detects and masks secrets and PII in files and logs before you share them.</p>
-              <p class="pi-links"><a href="https://github.com/apt-6/masklog">source</a><a href="https://apt-6.github.io/tools/#masklog">try it ↗</a></p>
-            </li>
-            <li class="project" data-search="linkclean cli python url tracking">
-              <div class="pi-head"><span class="pi-num">05</span><a class="pi-name" href="https://github.com/apt-6/linkclean">LINKCLEAN</a><span class="pi-tag">cli</span></div>
-              <p class="pi-desc">Strips tracking parameters and redacts secrets from URLs before sharing.</p>
-              <p class="pi-links"><a href="https://github.com/apt-6/linkclean">source</a><a href="https://apt-6.github.io/tools/#linkclean">try it ↗</a></p>
-            </li>
-            <li class="project" data-search="confusionguard python supply chain dependency confusion typosquat cli">
-              <div class="pi-head"><span class="pi-num">06</span><a class="pi-name" href="https://github.com/ovulndeveloper/confusionguard">CONFUSIONGUARD</a><span class="pi-tag">cli</span></div>
-              <p class="pi-desc">Dependency-confusion and typosquat risk scanner for npm and PyPI manifests.</p>
-              <p class="pi-links"><a href="https://github.com/ovulndeveloper/confusionguard">source</a></p>
-            </li>
-            <li class="project" data-search="pixvelo desktop image compression conversion opencv python">
-              <div class="pi-head"><span class="pi-num">07</span><span class="pi-name is-private">PIXVELO</span><span class="pi-tag">desktop</span></div>
-              <p class="pi-desc">Image compression, conversion, batch queues, cropping and previews. Private source.</p>
-              <p class="pi-links"><a href="https://ovulndeveloper.github.io/ovulndeveloper/#products">product page ↗</a></p>
-            </li>
-            <li class="project" data-search="darkweb monitor research dataset urls osint">
-              <div class="pi-head"><span class="pi-num">08</span><a class="pi-name" href="https://github.com/ovulndeveloper/darkweb-monitor-research">DARKWEB-MONITOR-RESEARCH</a><span class="pi-tag">dataset</span></div>
-              <p class="pi-desc">The URL and directory listing behind ATLAS. No code, no payloads.</p>
-              <p class="pi-links"><a href="https://github.com/ovulndeveloper/darkweb-monitor-research">source</a></p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- research -->
-      <section class="window" id="win-research" data-window="research" data-title="research.log" role="dialog" aria-labelledby="t-research" tabindex="-1" hidden>
-        <header class="titlebar">
-          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-compass"></use></svg>
-          <h2 class="t-title" id="t-research">research.log</h2>
-          <div class="t-controls">
-            <button type="button" data-action="minimize" aria-label="Minimise research">–</button>
-            <button type="button" data-action="maximize" aria-label="Maximise research">□</button>
-            <button type="button" data-action="close" aria-label="Close research">×</button>
-          </div>
-        </header>
-        <div class="window-body">
-          <p class="file-meta">// research.log · public URLs only</p>
-          <blockquote class="pull">“Find what's valuable. Verify it. Give it away.”</blockquote>
-          <p class="research-note">My research aim is to find valuable things on the internet and provide them free on GitHub. Not a link dump: a verified, de-duplicated, documented index anyone can reuse.</p>
-
-          <ol class="log">
-            <li><span class="ok">[OK]</span><div><b>collect</b><p>Public indexes, GitHub topic searches and curated lists, gathered by category.</p></div></li>
-            <li><span class="ok">[OK]</span><div><b>verify</b><p>Canonical URLs, reachable hosts, no credentials, no private addresses. PHISHLENS checks every link's structure.</p></div></li>
-            <li><span class="ok">[OK]</span><div><b>de-duplicate</b><p>Scheme, trailing slashes and tracking parameters are ignored: one resource, one entry.</p></div></li>
-            <li><span class="ok">[OK]</span><div><b>document</b><p>Category, type, one-line description, source and review date for each entry.</p></div></li>
-            <li><span class="ok">[OK]</span><div><b>publish</b><p>Free, static, no accounts, no tracking. The dataset is plain JSON.</p></div></li>
-          </ol>
-
-          <h3 class="win-h3">outputs</h3>
-          <ul class="output-list">
-            <li><a href="https://apt-6.github.io/atlas/"><span><b>ATLAS</b><small>searchable web directory</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
-            <li><a href="https://github.com/ovulndeveloper/darkweb-monitor-research"><span><b>darkweb-monitor-research</b><small>URL and directory listing</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
-            <li><a href="https://apt-6.github.io/phishlens/"><span><b>PHISHLENS</b><small>link verification tool</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
-          </ul>
-          <p class="fine">Public URLs only · no leaked personal data · inclusion is not an endorsement.</p>
-        </div>
-      </section>
-
-      <!-- terminal -->
-      <section class="window window-term" id="win-terminal" data-window="terminal" data-title="terminal" role="dialog" aria-labelledby="t-terminal" tabindex="-1" hidden>
-        <header class="titlebar">
-          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-terminal"></use></svg>
-          <h2 class="t-title" id="t-terminal">ov@apt-6: ~</h2>
-          <div class="t-controls">
-            <button type="button" data-action="minimize" aria-label="Minimise terminal">–</button>
-            <button type="button" data-action="maximize" aria-label="Maximise terminal">□</button>
-            <button type="button" data-action="close" aria-label="Close terminal">×</button>
-          </div>
-        </header>
-        <div class="window-body term-body">
-          <div class="term-out" id="term-out" aria-live="polite" aria-label="Terminal output">
-            <p class="term-row">OnionVuln shell 1.0 · type <b>help</b> for commands</p>
-          </div>
-          <form class="term-line" id="term-form">
-            <label class="sr-only" for="term-input">Terminal command</label>
-            <span class="term-prompt" aria-hidden="true">ov@apt-6:~$</span>
-            <input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
-          </form>
-        </div>
-      </section>
-
-      <!-- links -->
-      <section class="window" id="win-links" data-window="links" data-title="links.txt" role="dialog" aria-labelledby="t-links" tabindex="-1" hidden>
-        <header class="titlebar">
-          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-link"></use></svg>
-          <h2 class="t-title" id="t-links">links.txt</h2>
-          <div class="t-controls">
-            <button type="button" data-action="minimize" aria-label="Minimise links">–</button>
-            <button type="button" data-action="maximize" aria-label="Maximise links">□</button>
-            <button type="button" data-action="close" aria-label="Close links">×</button>
-          </div>
-        </header>
-        <div class="window-body">
-          <p class="file-meta">// links.txt · everything is public</p>
-          <ul class="link-list">
-            <li><a href="https://github.com/ovulndeveloper"><span><b>github.com/ovulndeveloper</b><small>code, issues, discussions</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
-            <li><a href="https://github.com/apt-6"><span><b>github.com/apt-6</b><small>OnionVuln-Ai organization</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
-            <li><a href="https://onionvuln.github.io"><span><b>onionvuln.github.io</b><small>project site</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
-            <li><a href="https://apt-6.github.io/tools/"><span><b>Browser toolbox</b><small>four private tools</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
-            <li><a href="https://apt-6.github.io/phishlens/"><span><b>PHISHLENS</b><small>URL threat inspector</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
-            <li><a href="https://apt-6.github.io/atlas/"><span><b>ATLAS</b><small>security research directory</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
-          </ul>
-          <p class="fine">No email forms, no trackers. Open an issue on GitHub.</p>
-          <p class="credits">ovulndeveloper · onionvuln · ai powered by onionvuln</p>
-        </div>
-      </section>
-
-      <!-- rig -->
-      <section class="window window-rig" id="win-rig" data-window="rig" data-title="rig.scene" role="dialog" aria-labelledby="t-rig" tabindex="-1" hidden>
-        <header class="titlebar">
-          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-pc"></use></svg>
-          <h2 class="t-title" id="t-rig">rig.scene</h2>
-          <div class="t-controls">
-            <button type="button" data-action="minimize" aria-label="Minimise rig">–</button>
-            <button type="button" data-action="maximize" aria-label="Maximise rig">□</button>
-            <button type="button" data-action="close" aria-label="Close rig">×</button>
-          </div>
-        </header>
-        <div class="window-body rig-body">
-          <p class="file-meta">// rig.scene · hand-drawn svg · no 3d library</p>
-          <figure class="rig-figure">
-            <svg viewBox="0 0 960 620" role="img" aria-label="Desk with a monitor, PC tower, mechanical keyboard and mouse">
-              <defs>
-                <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#1d1313"/><stop offset="1" stop-color="#0b0707"/>
-                </linearGradient>
-                <linearGradient id="deskEdge" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#0a0505"/><stop offset="1" stop-color="#040202"/>
-                </linearGradient>
-                <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#312424"/><stop offset=".5" stop-color="#191111"/><stop offset="1" stop-color="#0e0909"/>
-                </linearGradient>
-                <linearGradient id="metalSide" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#241919"/><stop offset="1" stop-color="#0a0606"/>
-                </linearGradient>
-                <linearGradient id="metalTop" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#3b2c2c"/><stop offset="1" stop-color="#1a1212"/>
-                </linearGradient>
-                <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#1e0c0c"/><stop offset=".6" stop-color="#0c0404"/><stop offset="1" stop-color="#200808"/>
-                </linearGradient>
-                <radialGradient id="redGlow">
-                  <stop offset="0" stop-color="#c8433a" stop-opacity=".55"/>
-                  <stop offset="1" stop-color="#c8433a" stop-opacity="0"/>
-                </radialGradient>
-                <pattern id="keygrid" width="24" height="17" patternUnits="userSpaceOnUse" patternTransform="skewX(-24) scale(1 .82)">
-                  <rect x="2" y="2" width="19" height="12" rx="1.6" fill="#1d1414" stroke="#3a2a2a" stroke-width="1"/>
-                </pattern>
-                <pattern id="matDots" width="22" height="22" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1" fill="#241717"/>
-                </pattern>
-              </defs>
-
-              <!-- ambient glow behind the tower -->
-              <ellipse cx="760" cy="290" rx="230" ry="220" fill="url(#redGlow)" opacity=".45"/>
-
-              <!-- desk -->
-              <polygon points="20,430 940,430 960,560 0,560" fill="url(#deskGrad)"/>
-              <rect x="0" y="560" width="960" height="60" fill="url(#deskEdge)"/>
-              <line x1="0" y1="560" x2="960" y2="560" stroke="#2a1a1a" stroke-width="1"/>
-
-              <!-- desk mat -->
-              <polygon points="150,455 760,455 800,555 110,555" fill="#0c0707" stroke="#201414"/>
-              <polygon points="150,455 760,455 800,555 110,555" fill="url(#matDots)" opacity=".7"/>
-
-              <!-- monitor shadow -->
-              <ellipse cx="337" cy="452" rx="172" ry="16" fill="#000" opacity=".5"/>
-
-              <!-- monitor -->
-              <rect x="118" y="88" width="434" height="262" rx="12" fill="#0a0505" stroke="#3a2a2a" stroke-width="2"/>
-              <rect x="130" y="100" width="410" height="238" rx="5" fill="url(#screenGrad)"/>
-              <rect x="130" y="100" width="410" height="20" fill="#ffffff" opacity=".03"/>
-              <rect x="142" y="108" width="5" height="5" fill="#c8433a"/>
-              <rect x="151" y="108" width="5" height="5" fill="#4a3636"/>
-              <rect x="160" y="108" width="5" height="5" fill="#4a3636"/>
-              <text x="176" y="114" font-family="ui-monospace, monospace" font-size="8" letter-spacing="1" fill="#8a7a73">ONIONVULN DISPLAY :: 1</text>
-              <text x="150" y="192" font-family="Georgia, serif" font-size="58" font-weight="bold" fill="#efe9e1">OV<tspan fill="#c8433a">.</tspan></text>
-              <text x="152" y="226" font-family="ui-monospace, monospace" font-size="9.5" fill="#9c8b84">&gt; mount /dev/onion ......... OK</text>
-              <text x="152" y="243" font-family="ui-monospace, monospace" font-size="9.5" fill="#9c8b84">&gt; trackers ................. 0</text>
-              <text x="152" y="260" font-family="ui-monospace, monospace" font-size="9.5" fill="#9c8b84">&gt; mode ..................... defensive</text>
-              <rect x="152" y="278" width="220" height="6" fill="#2a1717"/>
-              <rect x="152" y="278" width="154" height="6" fill="#c8433a"/>
-              <text x="152" y="300" font-family="ui-monospace, monospace" font-size="7.5" letter-spacing="1" fill="#6f5f59">MEM 640K / NO TELEMETRY / ALL LOCAL</text>
-              <circle cx="335" cy="94" r="2" fill="#4a3636"/>
-              <polygon points="318,350 356,350 364,412 310,412" fill="url(#metal)"/>
-              <ellipse cx="337" cy="418" rx="112" ry="15" fill="url(#metalTop)" stroke="#2a1c1c"/>
-              <ellipse cx="337" cy="414" rx="112" ry="12" fill="#0d0808" opacity=".4"/>
-
-              <!-- tower -->
-              <ellipse cx="758" cy="472" rx="122" ry="16" fill="#000" opacity=".5"/>
-              <polygon points="790,170 858,132 858,432 790,470" fill="url(#metalSide)" stroke="#2a1c1c"/>
-              <polygon points="660,170 728,132 858,132 790,170" fill="url(#metalTop)" stroke="#2a1c1c"/>
-              <rect x="660" y="170" width="130" height="300" rx="5" fill="url(#metal)" stroke="#3a2a2a" stroke-width="1.5"/>
-              <rect x="668" y="178" width="114" height="284" rx="3" fill="#0d0808" stroke="#241717"/>
-              <circle cx="724" cy="196" r="11" fill="none" stroke="#3a2a2a"/>
-              <circle cx="724" cy="196" r="5.5" fill="#c8433a"/>
-              <text x="724" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#efe9e1">OV<tspan fill="#c8433a">.</tspan></text>
-              <circle cx="724" cy="300" r="46" fill="url(#redGlow)" opacity=".8"/>
-              <circle cx="724" cy="300" r="40" fill="#080404" stroke="#3a2828"/>
-              <circle cx="724" cy="300" r="26" fill="none" stroke="#2a1a1a" stroke-dasharray="3 5"/>
-              <path d="M724 300 m0 -26 a26 26 0 0 1 22 12 l-14 8 a10 10 0 0 0 -8 -5 z" fill="#241717"/>
-              <path d="M724 300 m0 -26 a26 26 0 0 0 -22 12 l14 8 a10 10 0 0 1 8 -5 z" fill="#1c1212"/>
-              <circle cx="724" cy="300" r="10" fill="#241818" stroke="#3a2828"/>
-              <circle cx="724" cy="392" r="46" fill="url(#redGlow)" opacity=".8"/>
-              <circle cx="724" cy="392" r="40" fill="#080404" stroke="#3a2828"/>
-              <circle cx="724" cy="392" r="26" fill="none" stroke="#2a1a1a" stroke-dasharray="3 5"/>
-              <path d="M724 392 m0 -26 a26 26 0 0 1 22 12 l-14 8 a10 10 0 0 0 -8 -5 z" fill="#241717"/>
-              <path d="M724 392 m0 -26 a26 26 0 0 0 -22 12 l14 8 a10 10 0 0 1 8 -5 z" fill="#1c1212"/>
-              <circle cx="724" cy="392" r="10" fill="#241818" stroke="#3a2828"/>
-              <g stroke="#1e1212" stroke-width="2">
-                <line x1="690" y1="440" x2="758" y2="440"/><line x1="690" y1="446" x2="758" y2="446"/>
-                <line x1="690" y1="452" x2="758" y2="452"/>
-              </g>
-              <rect x="668" y="466" width="16" height="8" fill="#0a0505"/>
-              <rect x="768" y="466" width="16" height="8" fill="#0a0505"/>
-              <polygon points="800,200 848,176 848,400 800,426" fill="url(#redGlow)" opacity=".35" stroke="#2a1a1a"/>
-
-              <!-- keyboard -->
-              <polygon points="250,492 630,492 668,540 212,540" fill="#140d0d" stroke="#3a2a2a"/>
-              <polygon points="258,497 622,497 658,534 222,534" fill="url(#keygrid)"/>
-              <polygon points="330,524 470,524 482,533 318,533" fill="#241717" stroke="#3a2a2a"/>
-              <path d="M630 505 C 690 520 700 480 700 470" fill="none" stroke="#241a1a" stroke-width="3"/>
-
-              <!-- mouse -->
-              <ellipse cx="770" cy="548" rx="30" ry="8" fill="#000" opacity=".5"/>
-              <g transform="rotate(-16 770 520)">
-                <ellipse cx="770" cy="520" rx="22" ry="32" fill="url(#metalTop)" stroke="#3a2a2a"/>
-                <line x1="770" y1="492" x2="770" y2="514" stroke="#2a1c1c"/>
-                <rect x="765" y="500" width="10" height="16" rx="5" fill="#1a1111" stroke="#3a2a2a"/>
-                <circle cx="770" cy="528" r="2.5" fill="#c8433a"/>
-              </g>
-
-              <!-- monitor cable -->
-              <path d="M400 425 C 500 445 560 445 660 440" fill="none" stroke="#241a1a" stroke-width="3"/>
-
-              <!-- labels -->
-              <g font-family="ui-monospace, monospace" font-size="8" letter-spacing="2" fill="#8a7a73">
-                <text x="118" y="74">01 / DISPLAY</text>
-                <line x1="118" y1="80" x2="118" y2="86" stroke="#4a3636"/>
-                <text x="792" y="116">02 / TOWER</text>
-                <line x1="852" y1="120" x2="820" y2="140" stroke="#4a3636"/>
-                <text x="150" y="588">03 / INPUT</text>
-                <line x1="230" y1="580" x2="300" y2="542" stroke="#4a3636"/>
-              </g>
-            </svg>
-            <figcaption>fig. 02 / the workstation · drawn in code, no 3D library</figcaption>
-          </figure>
-        </div>
-      </section>
-    </div>
-
-    <p class="sticky-note" aria-hidden="true">no telemetry.<br>ever.</p>
+  <div class="labels" id="labels" aria-label="Objects in the room">
+    <button class="hotspot" type="button" data-open="about" data-anchor="about"><span>01</span> about</button>
+    <button class="hotspot" type="button" data-open="projects" data-anchor="projects"><span>02</span> projects</button>
+    <button class="hotspot" type="button" data-open="research" data-anchor="research"><span>03</span> research</button>
+    <button class="hotspot" type="button" data-open="terminal" data-anchor="terminal"><span>04</span> terminal</button>
+    <button class="hotspot" type="button" data-open="links" data-anchor="links"><span>05</span> links</button>
   </div>
 
-  <!-- ---------------------------------------------------------- taskbar -->
-  <div class="taskbar">
-    <button class="start-button" id="start-button" type="button" aria-expanded="false" aria-controls="start-menu">OV<span>.</span></button>
-    <div class="start-menu" id="start-menu" hidden>
-      <p class="start-title">ONIONVULN · MENU</p>
-      <button type="button" class="start-item" data-open="about"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-file"></use></svg> about.txt</button>
-      <button type="button" class="start-item" data-open="projects"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-folder"></use></svg> projects/</button>
-      <button type="button" class="start-item" data-open="research"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-compass"></use></svg> research.log</button>
-      <button type="button" class="start-item" data-open="terminal"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-terminal"></use></svg> terminal</button>
-      <button type="button" class="start-item" data-open="links"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-link"></use></svg> links.txt</button>
-      <button type="button" class="start-item" data-open="rig"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-pc"></use></svg> rig.scene</button>
-      <p class="start-foot">no updates pending · always free</p>
-    </div>
-    <div class="task-windows" id="task-windows" aria-label="Open windows"></div>
-    <div class="tray">
-      <span class="tray-item tray-local" title="No network requests, no storage"><span class="tray-dot" aria-hidden="true"></span>local</span>
-      <time class="tray-clock" id="clock">--:--</time>
-    </div>
+  <footer class="hud hud-bottom">
+    <p class="hint" id="hint">drag to look · scroll to zoom · 1–5 open · esc close</p>
+    <p class="hud-status"><span class="live-dot" aria-hidden="true"></span> no trackers · no cookies · no uploads</p>
+  </footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="windows" id="windows">
+    <section class="window" id="win-about" data-window="about" data-title="about.txt" role="dialog" aria-labelledby="t-about" tabindex="-1" hidden>
+      <header class="titlebar">
+        <span class="t-icon" aria-hidden="true">01</span>
+        <h2 class="t-title" id="t-about">about.txt</h2>
+        <div class="t-controls">
+          <button type="button" data-action="close" aria-label="Close about">×</button>
+        </div>
+      </header>
+      <div class="window-body about-body">
+        <p class="file-meta">// about.txt · edited 2026</p>
+        <h2 class="win-h">OnionVuln<span class="amber">.</span></h2>
+        <p class="lead">Independent developer. I find what is valuable on the internet and give it away free on GitHub.</p>
+        <p>I build small, focused, defensive software for people who handle sensitive data: tools that run where your data already is, do one job well, and show their working.</p>
+        <p>My work runs from desktop applications to browser-based security utilities, published under <a href="https://github.com/apt-6">OnionVuln-Ai</a>. Everything here is original work.</p>
+        <dl class="facts">
+          <div><dt>handle</dt><dd>ovulndeveloper</dd></div>
+          <div><dt>org</dt><dd>apt-6 / OnionVuln-Ai</dd></div>
+          <div><dt>focus</dt><dd>security tooling · desktop apps</dd></div>
+          <div><dt>license</dt><dd>open source · free to use</dd></div>
+        </dl>
+        <p class="credits">ovulndeveloper · onionvuln · ai powered by onionvuln</p>
+      </div>
+    </section>
+
+    <section class="window" id="win-projects" data-window="projects" data-title="projects/" role="dialog" aria-labelledby="t-projects" tabindex="-1" hidden>
+      <header class="titlebar">
+        <span class="t-icon" aria-hidden="true">02</span>
+        <h2 class="t-title" id="t-projects">projects/</h2>
+        <div class="t-controls">
+          <button type="button" data-action="close" aria-label="Close projects">×</button>
+        </div>
+      </header>
+      <div class="window-body">
+        <div class="filter-bar">
+          <label class="filter-label" for="project-filter">filter</label>
+          <input id="project-filter" type="text" placeholder="phish, atlas, cli, python…" autocomplete="off" spellcheck="false">
+          <span class="filter-count" id="filter-count" aria-live="polite"></span>
+        </div>
+        <ul class="project-index" id="project-index">
+          <li class="project" data-search="phishlens url threat inspector phishing web tool javascript">
+            <div class="pi-head"><span class="pi-num">01</span><a class="pi-name" href="https://apt-6.github.io/phishlens/">PHISHLENS</a><span class="pi-tag">web tool</span></div>
+            <p class="pi-desc">URL threat inspector: lookalike hosts, typosquats, userinfo tricks, batch mode.</p>
+            <p class="pi-links"><a href="https://apt-6.github.io/phishlens/">site ↗</a><a href="https://github.com/apt-6/phishlens">source</a></p>
+          </li>
+          <li class="project" data-search="atlas directory osint threat intelligence dark web privacy search python javascript">
+            <div class="pi-head"><span class="pi-num">02</span><a class="pi-name" href="https://apt-6.github.io/atlas/">ATLAS</a><span class="pi-tag">directory</span></div>
+            <p class="pi-desc">Searchable index of OSINT, threat-intelligence and privacy resources, with reviewed submissions.</p>
+            <p class="pi-links"><a href="https://apt-6.github.io/atlas/">site ↗</a><a href="https://github.com/apt-6/atlas">source</a></p>
+          </li>
+          <li class="project" data-search="toolbox masklog linkclean jsonfmt passgen privacy web tool javascript">
+            <div class="pi-head"><span class="pi-num">03</span><a class="pi-name" href="https://apt-6.github.io/tools/">TOOLBOX</a><span class="pi-tag">web tools</span></div>
+            <p class="pi-desc">masklog, linkclean, jsonfmt and passgen in one page. Nothing is uploaded.</p>
+            <p class="pi-links"><a href="https://apt-6.github.io/tools/">site ↗</a><a href="https://github.com/apt-6/tools">source</a></p>
+          </li>
+          <li class="project" data-search="masklog cli python secrets pii logs">
+            <div class="pi-head"><span class="pi-num">04</span><a class="pi-name" href="https://github.com/apt-6/masklog">MASKLOG</a><span class="pi-tag">cli</span></div>
+            <p class="pi-desc">Detects and masks secrets and PII in files and logs before you share them.</p>
+            <p class="pi-links"><a href="https://github.com/apt-6/masklog">source</a><a href="https://apt-6.github.io/tools/#masklog">try it ↗</a></p>
+          </li>
+          <li class="project" data-search="linkclean cli python url tracking">
+            <div class="pi-head"><span class="pi-num">05</span><a class="pi-name" href="https://github.com/apt-6/linkclean">LINKCLEAN</a><span class="pi-tag">cli</span></div>
+            <p class="pi-desc">Strips tracking parameters and redacts secrets from URLs before sharing.</p>
+            <p class="pi-links"><a href="https://github.com/apt-6/linkclean">source</a><a href="https://apt-6.github.io/tools/#linkclean">try it ↗</a></p>
+          </li>
+          <li class="project" data-search="confusionguard python supply chain dependency confusion typosquat cli">
+            <div class="pi-head"><span class="pi-num">06</span><a class="pi-name" href="https://github.com/ovulndeveloper/confusionguard">CONFUSIONGUARD</a><span class="pi-tag">cli</span></div>
+            <p class="pi-desc">Dependency-confusion and typosquat risk scanner for npm and PyPI manifests.</p>
+            <p class="pi-links"><a href="https://github.com/ovulndeveloper/confusionguard">source</a></p>
+          </li>
+          <li class="project" data-search="pixvelo desktop image compression conversion opencv python">
+            <div class="pi-head"><span class="pi-num">07</span><span class="pi-name is-private">PIXVELO</span><span class="pi-tag">desktop</span></div>
+            <p class="pi-desc">Image compression, conversion, batch queues, cropping and previews. Private source.</p>
+            <p class="pi-links"><a href="https://ovulndeveloper.github.io/ovulndeveloper/#products">product page ↗</a></p>
+          </li>
+          <li class="project" data-search="darkweb monitor research dataset urls osint">
+            <div class="pi-head"><span class="pi-num">08</span><a class="pi-name" href="https://github.com/ovulndeveloper/darkweb-monitor-research">DARKWEB-MONITOR-RESEARCH</a><span class="pi-tag">dataset</span></div>
+            <p class="pi-desc">The URL and directory listing behind ATLAS. No code, no payloads.</p>
+            <p class="pi-links"><a href="https://github.com/ovulndeveloper/darkweb-monitor-research">source</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="window" id="win-research" data-window="research" data-title="research.log" role="dialog" aria-labelledby="t-research" tabindex="-1" hidden>
+      <header class="titlebar">
+        <span class="t-icon" aria-hidden="true">03</span>
+        <h2 class="t-title" id="t-research">research.log</h2>
+        <div class="t-controls">
+          <button type="button" data-action="close" aria-label="Close research">×</button>
+        </div>
+      </header>
+      <div class="window-body">
+        <p class="file-meta">// research.log · public URLs only</p>
+        <blockquote class="pull">“Find what's valuable. Verify it. Give it away.”</blockquote>
+        <p class="research-note">My research aim is to find valuable things on the internet and provide them free on GitHub. Not a link dump: a verified, de-duplicated, documented index anyone can reuse.</p>
+        <ol class="log">
+          <li><span class="ok">[OK]</span><div><b>collect</b><p>Public indexes, GitHub topic searches and curated lists, gathered by category.</p></div></li>
+          <li><span class="ok">[OK]</span><div><b>verify</b><p>Canonical URLs, reachable hosts, no credentials, no private addresses. PHISHLENS checks every link's structure.</p></div></li>
+          <li><span class="ok">[OK]</span><div><b>de-duplicate</b><p>Scheme, trailing slashes and tracking parameters are ignored: one resource, one entry.</p></div></li>
+          <li><span class="ok">[OK]</span><div><b>document</b><p>Category, type, one-line description, source and review date for each entry.</p></div></li>
+          <li><span class="ok">[OK]</span><div><b>publish</b><p>Free, static, no accounts, no tracking. The dataset is plain JSON.</p></div></li>
+        </ol>
+        <h3 class="win-h3">outputs</h3>
+        <ul class="output-list">
+          <li><a href="https://apt-6.github.io/atlas/"><span><b>ATLAS</b><small>searchable web directory</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/ovulndeveloper/darkweb-monitor-research"><span><b>darkweb-monitor-research</b><small>URL and directory listing</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://apt-6.github.io/phishlens/"><span><b>PHISHLENS</b><small>link verification tool</small></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="fine">Public URLs only · no leaked personal data · inclusion is not an endorsement.</p>
+      </div>
+    </section>
+
+    <section class="window window-term" id="win-terminal" data-window="terminal" data-title="terminal" role="dialog" aria-labelledby="t-terminal" tabindex="-1" hidden>
+      <header class="titlebar">
+        <span class="t-icon" aria-hidden="true">04</span>
+        <h2 class="t-title" id="t-terminal">ov@apt-6: ~</h2>
+        <div class="t-controls">
+          <button type="button" data-action="close" aria-label="Close terminal">×</button>
+        </div>
+      </header>
+      <div class="window-body term-body">
+        <div class="term-out" id="term-out" aria-live="polite" aria-label="Terminal output">
+          <p class="term-row">OnionVuln shell 1.0 · type <b>help</b> for commands</p>
+        </div>
+        <form class="term-line" id="term-form">
+          <label class="sr-only" for="term-input">Terminal command</label>
+          <span class="term-prompt" aria-hidden="true">ov@apt-6:~$</span>
+          <input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </form>
+      </div>
+    </section>
+
+    <section class="window" id="win-links" data-window="links" data-title="links.txt" role="dialog" aria-labelledby="t-links" tabindex="-1" hidden>
+      <header class="titlebar">
+        <span class="t-icon" aria-hidden="true">05</span>
+        <h2 class="t-title" id="t-links">links.txt</h2>
+        <div class="t-controls">
+          <button type="button" data-action="close" aria-label="Close links">×</button>
+        </div>
+      </header>
+      <div class="window-body">
+        <p class="file-meta">// links.txt · everything is public</p>
+        <ul class="link-list">
+          <li><a href="https://github.com/ovulndeveloper"><span><b>github.com/ovulndeveloper</b><small>code, issues, discussions</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/apt-6"><span><b>github.com/apt-6</b><small>OnionVuln-Ai organization</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://onionvuln.github.io"><span><b>onionvuln.github.io</b><small>project site</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://apt-6.github.io/tools/"><span><b>Browser toolbox</b><small>four private tools</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://apt-6.github.io/phishlens/"><span><b>PHISHLENS</b><small>URL threat inspector</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://apt-6.github.io/atlas/"><span><b>ATLAS</b><small>security research directory</small></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="fine">No email forms, no trackers. Open an issue on GitHub.</p>
+        <p class="credits">ovulndeveloper · onionvuln · ai powered by onionvuln</p>
+      </div>
+    </section>
   </div>
+
+  <section class="doc" id="fallback" aria-label="Text version" hidden>
+    <div class="doc-inner">
+      <p class="doc-kicker">TEXT MODE / NO 3D</p>
+      <h1>OnionVuln<span class="amber">.</span></h1>
+      <p class="doc-lede">Independent developer. I find what is valuable on the internet and give it away free on GitHub. Defensive, local-first tooling under OnionVuln-Ai.</p>
+
+      <h2>Live work</h2>
+      <ul class="doc-list">
+        <li><a href="https://apt-6.github.io/tools/">Browser toolbox</a> <span>— masklog, linkclean, jsonfmt, passgen. Nothing is uploaded.</span></li>
+        <li><a href="https://apt-6.github.io/phishlens/">PHISHLENS</a> <span>— URL threat inspector for phishing triage.</span></li>
+        <li><a href="https://apt-6.github.io/atlas/">ATLAS</a> <span>— searchable security research directory.</span></li>
+        <li><a href="https://github.com/apt-6/masklog">masklog</a> <span>— masks secrets and PII in logs.</span></li>
+        <li><a href="https://github.com/apt-6/linkclean">linkclean</a> <span>— strips tracking from URLs.</span></li>
+        <li><a href="https://github.com/ovulndeveloper/confusionguard">confusionguard</a> <span>— dependency-confusion scanner.</span></li>
+      </ul>
+
+      <h2>Research</h2>
+      <p>Find what's valuable on the internet, verify it, de-duplicate it, document it, and publish it free on GitHub. Outputs: <a href="https://apt-6.github.io/atlas/">ATLAS</a>, <a href="https://github.com/ovulndeveloper/darkweb-monitor-research">darkweb-monitor-research</a> and <a href="https://apt-6.github.io/phishlens/">PHISHLENS</a>. Public URLs only; no leaked personal data.</p>
+
+      <h2>Elsewhere</h2>
+      <ul class="doc-list">
+        <li><a href="https://github.com/ovulndeveloper">github.com/ovulndeveloper</a></li>
+        <li><a href="https://github.com/apt-6">github.com/apt-6</a></li>
+        <li><a href="https://onionvuln.github.io">onionvuln.github.io</a></li>
+      </ul>
+
+      <p class="doc-credits">ovulndeveloper · onionvuln · ai powered by onionvuln</p>
+      <p class="fine">No cookies, no analytics, no third-party requests. The 3D scene is rendered locally with a vendored copy of Three.js (MIT).</p>
+    </div>
+  </section>
 
   <noscript>
     <div class="nojs">
       <h1>OnionVuln</h1>
-      <p>The desktop needs JavaScript. The work is all still one click away:</p>
+      <p>The 3D room needs JavaScript. The work is all one click away:</p>
       <ul>
         <li><a href="https://github.com/ovulndeveloper">GitHub profile</a></li>
         <li><a href="https://github.com/apt-6">OnionVuln-Ai organization</a></li>
         <li><a href="https://apt-6.github.io/tools/">Browser toolbox</a></li>
         <li><a href="https://apt-6.github.io/phishlens/">PHISHLENS URL inspector</a></li>
         <li><a href="https://apt-6.github.io/atlas/">ATLAS research directory</a></li>
+        <li><a href="https://onionvuln.github.io">onionvuln.github.io</a></li>
       </ul>
     </div>
   </noscript>
 
-  <div class="trail" id="trail" aria-hidden="true"></div>
-
-  <div class="haunt" id="haunt" role="dialog" aria-modal="true" aria-labelledby="haunt-title" hidden>
-    <div class="haunt-inner">
-      <p class="haunt-code">MEMORY ACCESS VIOLATION · 0xC0000005</p>
-      <h2 class="haunt-title" id="haunt-title">You moved faster than the index could read.</h2>
-      <svg class="haunt-house" viewBox="0 0 720 420" aria-hidden="true">
-        <defs>
-          <radialGradient id="moonGrad">
-            <stop offset="0" stop-color="#f6d3c8"/><stop offset=".55" stop-color="#d8705f"/><stop offset="1" stop-color="#8e2a24"/>
-          </radialGradient>
-          <radialGradient id="moonHalo">
-            <stop offset="0" stop-color="#f0a294" stop-opacity=".5"/><stop offset="1" stop-color="#f0a294" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="windowGlow">
-            <stop offset="0" stop-color="#ff9c8a" stop-opacity=".85"/><stop offset="1" stop-color="#c8433a" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="house" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#170707"/><stop offset="1" stop-color="#0a0202"/>
-          </linearGradient>
-          <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
-        </defs>
-
-        <circle cx="588" cy="92" r="118" fill="url(#moonHalo)"/>
-        <circle cx="588" cy="92" r="54" fill="url(#moonGrad)"/>
-        <circle cx="570" cy="78" r="7" fill="#8e2a24" opacity=".45"/>
-        <circle cx="604" cy="106" r="10" fill="#8e2a24" opacity=".35"/>
-        <circle cx="598" cy="74" r="4" fill="#8e2a24" opacity=".4"/>
-
-        <ellipse cx="360" cy="352" rx="330" ry="26" fill="#1a0403" filter="url(#soft)"/>
-        <path d="M0 352 Q 180 330 360 344 T 720 340 L720 420 L0 420 Z" fill="#0a0202"/>
-        <ellipse cx="250" cy="330" rx="190" ry="24" fill="#350807" opacity=".6" filter="url(#soft)"/>
-        <ellipse cx="520" cy="342" rx="210" ry="20" fill="#350807" opacity=".5" filter="url(#soft)"/>
-
-        <!-- dead trees -->
-        <g stroke="#0b0303" stroke-linecap="round" fill="none">
-          <path d="M96 352 C 100 300 92 272 104 238" stroke-width="10"/>
-          <path d="M100 300 C 76 286 66 262 52 250" stroke-width="6"/>
-          <path d="M98 276 C 118 262 128 240 140 232" stroke-width="5"/>
-          <path d="M104 250 C 92 236 82 224 74 208" stroke-width="4"/>
-          <path d="M626 352 C 620 312 630 282 620 250" stroke-width="9"/>
-          <path d="M624 304 C 648 292 654 270 668 260" stroke-width="5"/>
-          <path d="M622 278 C 604 266 596 246 584 238" stroke-width="4"/>
-        </g>
-
-        <!-- mansion -->
-        <g>
-          <rect x="236" y="238" width="250" height="114" fill="url(#house)"/>
-          <polygon points="216,240 361,150 506,240" fill="#0b0303"/>
-          <polygon points="246,232 361,158 476,232" fill="#120505"/>
-          <rect x="452" y="160" width="26" height="70" fill="#0b0303"/>
-
-          <rect x="248" y="196" width="74" height="156" fill="url(#house)"/>
-          <polygon points="238,198 285,132 332,198" fill="#0b0303"/>
-          <line x1="285" y1="132" x2="285" y2="112" stroke="#0b0303" stroke-width="3"/>
-
-          <polygon points="306,286 406,286 406,352 306,352" fill="#0b0303"/>
-          <polygon points="296,290 356,252 416,290" fill="#120505"/>
-          <rect x="312" y="296" width="12" height="56" fill="#1a0504"/>
-          <rect x="388" y="296" width="12" height="56" fill="#1a0504"/>
-          <rect x="342" y="304" width="34" height="48" fill="#1a0504"/>
-
-          <!-- windows -->
-          <g>
-            <rect x="264" y="214" width="20" height="30" fill="#c8433a" opacity=".85"/>
-            <rect x="292" y="214" width="20" height="30" fill="#6b211d"/>
-            <rect x="264" y="262" width="20" height="30" fill="#6b211d"/>
-            <rect x="292" y="262" width="20" height="30" fill="#c8433a" opacity=".85"/>
-            <rect x="274" y="318" width="22" height="34" fill="#c8433a" opacity=".5"/>
-            <rect x="342" y="312" width="16" height="24" fill="#c8433a" opacity=".6"/>
-            <rect x="366" y="312" width="16" height="24" fill="#6b211d"/>
-            <rect x="342" y="206" width="16" height="22" fill="#c8433a" opacity=".75"/>
-            <rect x="366" y="206" width="16" height="22" fill="#6b211d"/>
-            <rect x="426" y="206" width="18" height="24" fill="#c8433a" opacity=".6"/>
-            <rect x="426" y="250" width="18" height="24" fill="#6b211d"/>
-            <circle cx="285" cy="172" r="10" fill="#c8433a" opacity=".7"/>
-          </g>
-          <g fill="url(#windowGlow)">
-            <ellipse cx="274" cy="229" rx="30" ry="34"/>
-            <ellipse cx="302" cy="277" rx="28" ry="32"/>
-            <ellipse cx="285" cy="172" rx="26" ry="26"/>
-            <ellipse cx="352" cy="324" rx="30" ry="26"/>
-          </g>
-
-          <!-- fence -->
-          <g stroke="#0b0303" stroke-width="3">
-            <line x1="160" y1="330" x2="160" y2="368"/><line x1="184" y1="330" x2="184" y2="368"/>
-            <line x1="208" y1="330" x2="208" y2="368"/><line x1="520" y1="332" x2="520" y2="370"/>
-            <line x1="544" y1="332" x2="544" y2="370"/><line x1="568" y1="332" x2="568" y2="370"/>
-            <line x1="152" y1="344" x2="216" y2="344"/><line x1="512" y1="346" x2="576" y2="346"/>
-          </g>
-        </g>
-      </svg>
-      <p class="haunt-note">the old house remembers every URL</p>
-      <button class="btn" id="haunt-close" type="button">return to the desktop</button>
-    </div>
-  </div>
-
-  <script src="assets/app.js"></script>
+  <script type="module" src="assets/app.js"></script>
 </body>
 </html>

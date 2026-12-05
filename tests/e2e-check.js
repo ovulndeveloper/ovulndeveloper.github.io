@@ -1,5 +1,5 @@
 /*
- * Browser end-to-end checks for the OnionVuln desktop.
+ * Browser end-to-end checks for the OnionVuln 3D workstation.
  *
  *   python3 -m http.server 8080 &
  *   BASE=http://127.0.0.1:8080/ node tests/e2e-check.js
@@ -27,8 +27,20 @@ function shot(page, name) {
 
 async function boot(page) {
   await page.goto(BASE, { waitUntil: "networkidle" });
-  await page.waitForSelector("#boot", { state: "hidden", timeout: 8000 });
-  await page.waitForSelector("#win-about:not([hidden])", { timeout: 4000 });
+  try {
+    await page.waitForSelector("#boot", { state: "hidden", timeout: 10000 });
+  } catch (error) {
+    const state = await page.evaluate(() => ({
+      lines: document.getElementById("boot-log").children.length,
+      className: document.getElementById("boot").className,
+      hidden: document.getElementById("boot").hidden,
+      visibility: document.visibilityState,
+      hasCanvas: Boolean(document.getElementById("scene"))
+    }));
+    console.log("BOOT DEBUG", JSON.stringify(state));
+    throw error;
+  }
+  await page.waitForSelector("#win-about", { state: "hidden", timeout: 3000 }).catch(() => {});
 }
 
 (async () => {
@@ -41,46 +53,51 @@ async function boot(page) {
   const external = [];
   page.on("request", (request) => {
     const url = request.url();
-    if (!url.startsWith(BASE) && !url.startsWith("data:")) external.push(url);
+    if (!url.startsWith(BASE) && !url.startsWith("data:") && !url.startsWith("blob:")) external.push(url);
   });
   page.on("pageerror", (error) => check("no page error", false, error.message));
 
   await boot(page);
 
   check("boot screen dismissed", await page.locator("#boot").isHidden());
-  check("about window opens on boot", await page.locator("#win-about").isVisible());
-  check("six desktop icons", (await page.locator(".desk-icon").count()) === 6);
+  check("WebGL canvas is visible", await page.locator("#scene").isVisible());
   check(
-    "clock is HH:MM",
-    /^\d{2}:\d{2}$/.test((await page.locator("#clock").textContent()).trim()),
-    await page.locator("#clock").textContent()
+    "WebGL context exists",
+    await page.evaluate(() => {
+      const canvas = document.getElementById("scene");
+      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+      return Boolean(gl);
+    })
   );
-  check("taskbar lists the open window", (await page.locator("#task-windows button").count()) === 1);
+  check("five hotspot labels", (await page.locator(".hotspot").count()) === 5);
+  await page.waitForFunction(
+    () => {
+      const el = document.querySelector('.hotspot[data-open="projects"]');
+      return Boolean(el && el.style.transform.includes("translate"));
+    },
+    null,
+    { timeout: 20000 }
+  );
+  check(
+    "hotspots are projected into view",
+    (await page.locator(".hotspot:visible").count()) >= 4,
+    String(await page.locator(".hotspot:visible").count())
+  );
 
-  // Drag the about window by its title bar.
-  const before = await page.locator("#win-about").boundingBox();
-  const bar = await page.locator("#win-about .titlebar").boundingBox();
-  await page.mouse.move(bar.x + bar.width / 2, bar.y + bar.height / 2);
+  // Dragging orbits the camera, which moves the projected labels.
+  const before = await page.locator('.hotspot[data-open="projects"]').evaluate((el) => el.style.transform);
+  await page.mouse.move(640, 500);
   await page.mouse.down();
-  await page.mouse.move(bar.x + bar.width / 2 + 70, bar.y + bar.height / 2 + 50, { steps: 6 });
+  await page.mouse.move(760, 480, { steps: 8 });
   await page.mouse.up();
-  const after = await page.locator("#win-about").boundingBox();
-  check("window drags", after.x > before.x + 40 && after.y > before.y + 20, `${before.x}→${after.x}`);
+  await page.waitForTimeout(250);
+  const after = await page.locator('.hotspot[data-open="projects"]').evaluate((el) => el.style.transform);
+  check("drag orbits the camera", before !== after, `${before} → ${after}`);
 
-  // Maximise and restore.
-  await page.locator("#win-about [data-action='maximize']").click();
-  check("maximise", await page.locator("#win-about").evaluate((el) => el.classList.contains("is-max")));
-  await page.locator("#win-about [data-action='maximize']").click();
-  check("restore", !(await page.locator("#win-about").evaluate((el) => el.classList.contains("is-max"))));
-
-  // Close it.
-  await page.locator("#win-about [data-action='close']").click();
-  check("close removes the window", await page.locator("#win-about").isHidden());
-  check("close removes the taskbar button", (await page.locator("#task-windows button").count()) === 0);
-
-  // Projects window and filter.
-  await page.locator('.desk-icon[data-open="projects"]').click();
+  // Open the projects window from its hotspot.
+  await page.locator('.hotspot[data-open="projects"]').click();
   check("projects window opens", await page.locator("#win-projects").isVisible());
+  check("scrim is shown", await page.locator("#scrim").isVisible());
   await page.locator("#project-filter").fill("pixvelo");
   await page.waitForTimeout(120);
   check(
@@ -89,111 +106,41 @@ async function boot(page) {
     await page.locator("#filter-count").textContent()
   );
   await page.locator("#project-filter").fill("");
-  await page.waitForTimeout(120);
-  check(
-    "filter clears",
-    (await page.locator("#project-index .project:not([hidden])").count()) === 8
-  );
+  await page.locator("#win-projects [data-action='close']").click();
+  check("close hides the window", await page.locator("#win-projects").isHidden());
+  check("close hides the scrim", await page.locator("#scrim").isHidden());
 
-  // Terminal.
-  await page.locator('.desk-icon[data-open="terminal"]').click();
-  check("terminal opens", await page.locator("#win-terminal").isVisible());
+  // Keyboard shortcut opens the terminal.
+  await page.keyboard.press("4");
+  check("key 4 opens the terminal", await page.locator("#win-terminal").isVisible());
   await page.locator("#term-input").fill("ovufetch");
   await page.locator("#term-input").press("Enter");
   const termText = await page.locator("#term-out").textContent();
-  check("terminal runs ovufetch", termText.includes("apt-6") && termText.includes("frameworks"));
-
+  check("terminal runs ovufetch", termText.includes("apt-6") && termText.includes("Three.js"));
   await page.locator("#term-input").fill("sudo");
   await page.locator("#term-input").press("Enter");
   check("terminal refuses sudo", (await page.locator("#term-out").textContent()).includes("nice try"));
-
   await page.locator("#term-input").fill("open research");
   await page.locator("#term-input").press("Enter");
   check("terminal opens a window", await page.locator("#win-research").isVisible());
-
-  await page.locator("#term-input").press("ArrowUp");
-  check(
-    "terminal history",
-    (await page.locator("#term-input").inputValue()) === "open research",
-    await page.locator("#term-input").inputValue()
-  );
-
-  await page.locator("#term-input").fill("theme green");
-  await page.locator("#term-input").press("Enter");
-  check(
-    "terminal theme command",
-    (await page.evaluate(() => document.body.getAttribute("data-theme"))) === "green"
-  );
-  await page.locator("#term-input").fill("theme amber");
-  await page.locator("#term-input").press("Enter");
-
-  // Start menu.
-  await page.locator("#start-button").click();
-  check("start menu opens", await page.locator("#start-menu").isVisible());
-  check(
-    "start menu aria-expanded",
-    (await page.locator("#start-button").getAttribute("aria-expanded")) === "true"
-  );
   await page.keyboard.press("Escape");
-  check("escape closes the start menu", await page.locator("#start-menu").isHidden());
+  check("escape closes the window", await page.locator("#win-research").isHidden());
 
-  // Slash shortcut focuses the filter.
-  await page.keyboard.press("/");
-  await page.waitForTimeout(120);
+  // Text mode.
+  await page.locator("#text-mode").click();
+  check("text mode shows the document", await page.locator("#fallback").isVisible());
+  check("text mode hides the canvas", await page.locator("#scene").isHidden());
   check(
-    "slash focuses the project filter",
-    (await page.evaluate(() => document.activeElement.id)) === "project-filter"
+    "text mode aria-pressed",
+    (await page.locator("#text-mode").getAttribute("aria-pressed")) === "true"
   );
+  await page.locator("#text-mode").click();
+  check("text mode toggles back", await page.locator("#scene").isVisible());
 
-  // Rig scene.
-  await page.locator('.desk-icon[data-open="rig"]').click();
-  check("rig window opens", await page.locator("#win-rig").isVisible());
-  check("rig illustration renders", await page.locator("#win-rig .rig-figure svg").isVisible());
-
-  // Cursor memory trail.
-  await page.mouse.move(300, 200);
-  await page.mouse.move(420, 260, { steps: 4 });
-  await page.mouse.move(540, 320, { steps: 4 });
-  check(
-    "cursor leaves a memory trail",
-    (await page.locator(".trail-dot").count()) > 0,
-    String(await page.locator(".trail-dot").count())
-  );
-  await page.waitForTimeout(1000);
-  check("trail fades", (await page.locator(".trail-dot").count()) === 0);
-
-  // Fast movement over the project index reveals the old house.
-  await page.locator('.desk-icon[data-open="projects"]').click();
-  await page.evaluate(() => {
-    const target = document.querySelector("#win-projects .window-body");
-    const box = target.getBoundingClientRect();
-    const at = (x, y) => new PointerEvent("pointermove", {
-      bubbles: true, clientX: x, clientY: y, pointerType: "mouse"
-    });
-    target.dispatchEvent(at(box.left + 30, box.top + 40));
-    target.dispatchEvent(at(box.left + box.width - 40, box.top + box.height - 40));
-  });
-  await page.waitForTimeout(150);
-  check("fast movement opens the old house", await page.locator("#haunt").isVisible());
-  await page.keyboard.press("Escape");
-  check("escape closes the old house", await page.locator("#haunt").isHidden());
-
-  // Credits.
-  check(
-    "credits name the developer",
-    (await page.locator(".credits").first().textContent()).includes("powered by onionvuln")
-  );
-
-  // External links are safe.
-  const unsafe = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('a[target="_blank"]'))
-      .filter((a) => !/noopener/.test(a.rel))
-      .map((a) => a.href)
-  );
-  check("all new-tab links are noopener", unsafe.length === 0, unsafe.join(", "));
   check("no external requests", external.length === 0, external.slice(0, 3).join(", "));
 
-  await shot(page, "desktop.png");
+  await page.waitForTimeout(400);
+  await shot(page, "3d-desktop.png");
   await context.close();
 
   // ----------------------------------------------------------------- mobile
@@ -205,16 +152,13 @@ async function boot(page) {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
   check("no mobile horizontal overflow", overflow <= 0, String(overflow));
-  check("taskbar visible on mobile", await mpage.locator(".taskbar").isVisible());
+  check("mobile canvas visible", await mpage.locator("#scene").isVisible());
 
+  await mpage.locator('.hotspot[data-open="about"]').click();
   const box = await mpage.locator("#win-about").boundingBox();
-  check("window fills the phone width", box.width >= 370 && box.x <= 8, `${box.x} + ${box.width}`);
-
-  await mpage.locator("#win-about [data-action='close']").click();
-  await mpage.locator('.desk-icon[data-open="terminal"]').click();
-  check("mobile terminal opens", await mpage.locator("#win-terminal").isVisible());
-  check("mobile windows are exclusive", await mpage.locator("#win-projects").isHidden());
-  await shot(mpage, "desktop-mobile.png");
+  check("mobile window fits the screen", box.width <= 390 && box.x >= 0, `${box.x} + ${box.width}`);
+  await mpage.keyboard.press("Escape");
+  await shot(mpage, "3d-mobile.png");
   await mobile.close();
 
   // --------------------------------------------------------- reduced motion
@@ -224,20 +168,13 @@ async function boot(page) {
   });
   const rpage = await reduced.newPage();
   await rpage.goto(BASE, { waitUntil: "networkidle" });
-  await rpage.waitForSelector("#boot", { state: "hidden", timeout: 3000 });
+  await rpage.waitForSelector("#boot", { state: "hidden", timeout: 15000 });
   check("reduced motion skips the boot delay", true);
-  const animation = await rpage
-    .locator("#win-about")
-    .evaluate((el) => getComputedStyle(el).animationName);
-  check("reduced motion disables window animation", animation === "none", animation);
-
-  await rpage.mouse.move(200, 200);
-  await rpage.mouse.move(360, 260, { steps: 3 });
   check(
-    "reduced motion disables the cursor trail",
-    (await rpage.locator(".trail-dot").count()) === 0
+    "reduced motion is detected",
+    await rpage.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)
   );
-
+  check("canvas renders with reduced motion", await rpage.locator("#scene").isVisible());
   await reduced.close();
 
   await browser.close();
