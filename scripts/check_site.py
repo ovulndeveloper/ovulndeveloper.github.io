@@ -81,12 +81,13 @@ def check_html() -> None:
         ('http-equiv="Content-Security-Policy"', "content security policy"),
         ('rel="manifest"', "manifest link"),
         ('class="skip"', "skip link"),
-        ('id="main"', "main landmark"),
-        ('id="primary-nav"', "primary navigation"),
-        ('id="menu-toggle"', "menu toggle"),
-        ('id="work"', "work section"),
-        ('id="research"', "research section"),
-        ('id="about"', "about section"),
+        ('id="desktop"', "desktop root"),
+        ('id="boot"', "boot screen"),
+        ('id="start-button"', "start button"),
+        ('id="task-windows"', "taskbar windows"),
+        ('id="term-input"', "terminal input"),
+        ('id="project-filter"', "project filter"),
+        ('<noscript>', "no-JS fallback"),
     ):
         if needle not in html:
             fail(f"index.html missing {label}")

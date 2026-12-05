@@ -1,5 +1,5 @@
 /*
- * Browser end-to-end checks for the OnionVuln portfolio.
+ * Browser end-to-end checks for the OnionVuln desktop.
  *
  *   python3 -m http.server 8080 &
  *   BASE=http://127.0.0.1:8080/ node tests/e2e-check.js
@@ -25,6 +25,12 @@ function shot(page, name) {
   return SHOTS ? page.screenshot({ path: path.join(SHOTS, name) }) : null;
 }
 
+async function boot(page) {
+  await page.goto(BASE, { waitUntil: "networkidle" });
+  await page.waitForSelector("#boot", { state: "hidden", timeout: 8000 });
+  await page.waitForSelector("#win-about:not([hidden])", { timeout: 4000 });
+}
+
 (async () => {
   const browser = await chromium.launch();
 
@@ -39,50 +45,105 @@ function shot(page, name) {
   });
   page.on("pageerror", (error) => check("no page error", false, error.message));
 
-  await page.goto(BASE, { waitUntil: "networkidle" });
+  await boot(page);
 
-  check("title", (await page.title()).includes("OnionVuln"));
+  check("boot screen dismissed", await page.locator("#boot").isHidden());
+  check("about window opens on boot", await page.locator("#win-about").isVisible());
+  check("five desktop icons", (await page.locator(".desk-icon").count()) === 5);
   check(
-    "hero headline",
-    (await page.locator("h1").textContent()).replace(/\s+/g, " ").includes("found and given away")
+    "clock is HH:MM",
+    /^\d{2}:\d{2}$/.test((await page.locator("#clock").textContent()).trim()),
+    await page.locator("#clock").textContent()
   );
-  check("aperture rendered", await page.locator(".aperture svg").isVisible());
-  check("menu button hidden on desktop", await page.locator("#menu-toggle").isHidden());
+  check("taskbar lists the open window", (await page.locator("#task-windows button").count()) === 1);
+
+  // Drag the about window by its title bar.
+  const before = await page.locator("#win-about").boundingBox();
+  const bar = await page.locator("#win-about .titlebar").boundingBox();
+  await page.mouse.move(bar.x + bar.width / 2, bar.y + bar.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(bar.x + bar.width / 2 + 70, bar.y + bar.height / 2 + 50, { steps: 6 });
+  await page.mouse.up();
+  const after = await page.locator("#win-about").boundingBox();
+  check("window drags", after.x > before.x + 40 && after.y > before.y + 20, `${before.x}→${after.x}`);
+
+  // Maximise and restore.
+  await page.locator("#win-about [data-action='maximize']").click();
+  check("maximise", await page.locator("#win-about").evaluate((el) => el.classList.contains("is-max")));
+  await page.locator("#win-about [data-action='maximize']").click();
+  check("restore", !(await page.locator("#win-about").evaluate((el) => el.classList.contains("is-max"))));
+
+  // Close it.
+  await page.locator("#win-about [data-action='close']").click();
+  check("close removes the window", await page.locator("#win-about").isHidden());
+  check("close removes the taskbar button", (await page.locator("#task-windows button").count()) === 0);
+
+  // Projects window and filter.
+  await page.locator('.desk-icon[data-open="projects"]').click();
+  check("projects window opens", await page.locator("#win-projects").isVisible());
+  await page.locator("#project-filter").fill("pixvelo");
+  await page.waitForTimeout(120);
   check(
-    "seven project cards",
-    (await page.locator(".card").count()) === 7,
-    String(await page.locator(".card").count())
+    "filter narrows the index",
+    (await page.locator("#project-index .project:not([hidden])").count()) === 1,
+    await page.locator("#filter-count").textContent()
   );
-
-  const metaDescription = await page.locator('meta[name="description"]').getAttribute("content");
-  check("meta description", metaDescription.length > 60);
-
-  // Reveals activate once scrolled into view.
-  await page.locator("#research").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(700);
-  const visibleReveals = await page.locator("#research .reveal.is-visible").count();
-  check("scroll reveals activate", visibleReveals >= 4, String(visibleReveals));
-
-  // All internal anchors resolve.
-  const dangling = await page.evaluate(() => {
-    const out = [];
-    document.querySelectorAll('a[href^="#"]').forEach((a) => {
-      const id = a.getAttribute("href").slice(1);
-      if (id && !document.getElementById(id)) out.push(id);
-    });
-    return out;
-  });
-  check("no dangling anchors", dangling.length === 0, dangling.join(", "));
-
-  // Nav highlights the section in view.
-  await page.locator("#about").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(600);
+  await page.locator("#project-filter").fill("");
+  await page.waitForTimeout(120);
   check(
-    "active nav link follows scroll",
-    (await page.locator('[data-nav="about"]').getAttribute("class") || "").includes("is-current")
+    "filter clears",
+    (await page.locator("#project-index .project:not([hidden])").count()) === 8
   );
 
-  check("footer year", /^\d{4}$/.test((await page.locator("#year").textContent()).trim()));
+  // Terminal.
+  await page.locator('.desk-icon[data-open="terminal"]').click();
+  check("terminal opens", await page.locator("#win-terminal").isVisible());
+  await page.locator("#term-input").fill("ovufetch");
+  await page.locator("#term-input").press("Enter");
+  const termText = await page.locator("#term-out").textContent();
+  check("terminal runs ovufetch", termText.includes("apt-6") && termText.includes("frameworks"));
+
+  await page.locator("#term-input").fill("sudo");
+  await page.locator("#term-input").press("Enter");
+  check("terminal refuses sudo", (await page.locator("#term-out").textContent()).includes("nice try"));
+
+  await page.locator("#term-input").fill("open research");
+  await page.locator("#term-input").press("Enter");
+  check("terminal opens a window", await page.locator("#win-research").isVisible());
+
+  await page.locator("#term-input").press("ArrowUp");
+  check(
+    "terminal history",
+    (await page.locator("#term-input").inputValue()) === "open research",
+    await page.locator("#term-input").inputValue()
+  );
+
+  await page.locator("#term-input").fill("theme green");
+  await page.locator("#term-input").press("Enter");
+  check(
+    "terminal theme command",
+    (await page.evaluate(() => document.body.getAttribute("data-theme"))) === "green"
+  );
+  await page.locator("#term-input").fill("theme amber");
+  await page.locator("#term-input").press("Enter");
+
+  // Start menu.
+  await page.locator("#start-button").click();
+  check("start menu opens", await page.locator("#start-menu").isVisible());
+  check(
+    "start menu aria-expanded",
+    (await page.locator("#start-button").getAttribute("aria-expanded")) === "true"
+  );
+  await page.keyboard.press("Escape");
+  check("escape closes the start menu", await page.locator("#start-menu").isHidden());
+
+  // Slash shortcut focuses the filter.
+  await page.keyboard.press("/");
+  await page.waitForTimeout(120);
+  check(
+    "slash focuses the project filter",
+    (await page.evaluate(() => document.activeElement.id)) === "project-filter"
+  );
 
   // External links are safe.
   const unsafe = await page.evaluate(() =>
@@ -91,52 +152,45 @@ function shot(page, name) {
       .map((a) => a.href)
   );
   check("all new-tab links are noopener", unsafe.length === 0, unsafe.join(", "));
-
   check("no external requests", external.length === 0, external.slice(0, 3).join(", "));
 
-  await shot(page, "portfolio-desktop.png");
+  await shot(page, "desktop.png");
   await context.close();
 
   // ----------------------------------------------------------------- mobile
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
   const mpage = await mobile.newPage();
-  await mpage.goto(BASE, { waitUntil: "networkidle" });
+  await boot(mpage);
 
   const overflow = await mpage.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
   check("no mobile horizontal overflow", overflow <= 0, String(overflow));
+  check("taskbar visible on mobile", await mpage.locator(".taskbar").isVisible());
 
-  check("menu button visible", await mpage.locator("#menu-toggle").isVisible());
-  await mpage.locator("#menu-toggle").click();
-  check("menu opens", await mpage.locator("#primary-nav").isVisible());
-  check("menu aria-expanded", (await mpage.locator("#menu-toggle").getAttribute("aria-expanded")) === "true");
-  await mpage.locator('#primary-nav a[href="#work"]').click();
-  await mpage.waitForTimeout(300);
-  check("menu closes after navigation", await mpage.locator("#primary-nav").isHidden());
-  check("anchor navigates", mpage.url().endsWith("#work"), mpage.url());
+  const box = await mpage.locator("#win-about").boundingBox();
+  check("window fills the phone width", box.width >= 370 && box.x <= 8, `${box.x} + ${box.width}`);
 
-  await mpage.goto(BASE, { waitUntil: "networkidle" });
-  await shot(mpage, "portfolio-mobile.png");
+  await mpage.locator("#win-about [data-action='close']").click();
+  await mpage.locator('.desk-icon[data-open="terminal"]').click();
+  check("mobile terminal opens", await mpage.locator("#win-terminal").isVisible());
+  check("mobile windows are exclusive", await mpage.locator("#win-projects").isHidden());
+  await shot(mpage, "desktop-mobile.png");
   await mobile.close();
 
   // --------------------------------------------------------- reduced motion
-  const reduced = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  const reduced = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    reducedMotion: "reduce"
+  });
   const rpage = await reduced.newPage();
   await rpage.goto(BASE, { waitUntil: "networkidle" });
-  const ringAnimation = await rpage
-    .locator(".ring-outer")
+  await rpage.waitForSelector("#boot", { state: "hidden", timeout: 3000 });
+  check("reduced motion skips the boot delay", true);
+  const animation = await rpage
+    .locator("#win-about")
     .evaluate((el) => getComputedStyle(el).animationName);
-  check("reduced motion disables ring animation", ringAnimation === "none", ringAnimation);
-  const tickerAnimation = await rpage
-    .locator(".ticker-track")
-    .evaluate((el) => getComputedStyle(el).animationName);
-  check("reduced motion disables ticker", tickerAnimation === "none", tickerAnimation);
-  const revealVisible = await rpage
-    .locator("#research .reveal")
-    .first()
-    .evaluate((el) => getComputedStyle(el).opacity);
-  check("reduced motion shows reveals immediately", revealVisible === "1", revealVisible);
+  check("reduced motion disables window animation", animation === "none", animation);
   await reduced.close();
 
   await browser.close();

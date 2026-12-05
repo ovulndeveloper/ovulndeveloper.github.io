@@ -29,17 +29,17 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#desktop">Skip to desktop</a>
 
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-arrow" viewBox="0 0 24 24">
-        <path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M6 2.8h7.2L19 8.6v12.6H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+        <path d="M13 2.8v6h6M9 13h7M9 16.4h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
       </symbol>
-      <symbol id="i-lens" viewBox="0 0 24 24">
-        <circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
-        <circle cx="11" cy="11" r="2.8" fill="none" stroke="currentColor" stroke-width="1.3"></circle>
-        <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3 6.2h6l2 2.2h10v11.4H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+        <path d="M3 9.6h18" fill="none" stroke="currentColor" stroke-width="1.4"></path>
       </symbol>
       <symbol id="i-compass" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
@@ -47,34 +47,15 @@
         <circle cx="12" cy="12" r="1" fill="currentColor"></circle>
       </symbol>
       <symbol id="i-terminal" viewBox="0 0 24 24">
-        <rect x="2.8" y="4.2" width="18.4" height="15.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+        <rect x="2.8" y="4.2" width="18.4" height="15.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
         <path d="m6.8 9.4 3 2.8-3 2.8M12.6 15.4h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24">
-        <path d="M12 2.6 20 6v5.8c0 4.8-3.3 8.2-8 9.6-4.7-1.4-8-4.8-8-9.6V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-        <path d="m8.6 12 2.4 2.4 4.4-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
       </symbol>
       <symbol id="i-link" viewBox="0 0 24 24">
         <path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.24 4.24 0 0 0-6-6l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
         <path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.24 4.24 0 0 0 6 6l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
       </symbol>
-      <symbol id="i-layers" viewBox="0 0 24 24">
-        <path d="m12 3 9 4.8-9 4.8-9-4.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-        <path d="m4 12.4 8 4.3 8-4.3M4 16.8l8 4.3 8-4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-image" viewBox="0 0 24 24">
-        <rect x="3" y="4.2" width="18" height="15.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
-        <circle cx="8.4" cy="9.4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
-        <path d="m4 17.4 5.2-5.2 3.4 3.4 3-3 4.4 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-brackets" viewBox="0 0 24 24">
-        <path d="M8.4 2.8 5 12l3.4 9.2M15.6 2.8 19 12l-3.4 9.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24">
-        <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
-      </symbol>
-      <symbol id="i-close" viewBox="0 0 24 24">
-        <path d="m5.5 5.5 13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
       </symbol>
       <symbol id="i-dot" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
@@ -82,344 +63,258 @@
     </defs>
   </svg>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label="OnionVuln, back to top">
-        <span class="brand-mark" aria-hidden="true">OV<span>.</span></span>
-        <span class="brand-name">OnionVuln</span>
-      </a>
+  <!-- ------------------------------------------------------------- boot -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <p class="boot-mark">OV<span>.</span></p>
+      <p class="boot-sub">ONIONVULN SYSTEMS · BIOS v1.0 · apt-6</p>
+      <div class="boot-log" id="boot-log"></div>
+      <div class="boot-bar"><span></span></div>
+      <p class="boot-hint">click or press any key to skip</p>
+    </div>
+  </div>
 
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">
-        <span class="sr-only">Menu</span>
-        <svg class="icon icon-menu" width="22" height="22" aria-hidden="true"><use href="#i-menu"></use></svg>
-        <svg class="icon icon-close" width="22" height="22" aria-hidden="true"><use href="#i-close"></use></svg>
+  <!-- ---------------------------------------------------------- desktop -->
+  <div class="desktop" id="desktop">
+    <div class="wallpaper" aria-hidden="true">
+      <div class="wall-glow"></div>
+      <div class="wall-grid"></div>
+      <div class="wall-mark">OV<span>.</span></div>
+      <p class="wall-note">NO TELEMETRY<br>ALL LOCAL<br>ALWAYS FREE</p>
+    </div>
+
+    <div class="desk-icons" id="desk-icons" aria-label="Desktop">
+      <button class="desk-icon" type="button" data-open="about">
+        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-file"></use></svg>
+        <span>about.txt</span>
       </button>
-
-      <nav class="nav" id="primary-nav" aria-label="Primary">
-        <a href="#work" data-nav="work">Work</a>
-        <a href="#research" data-nav="research">Research</a>
-        <a href="#toolkit" data-nav="toolkit">Toolkit</a>
-        <a href="#about" data-nav="about">About</a>
-        <a class="nav-cta" href="https://github.com/ovulndeveloper" target="_blank" rel="noopener">GitHub <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero wrap" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow intro"><span class="live-dot" aria-hidden="true"></span> OnionVuln · Independent developer</p>
-        <h1 class="intro">Useful things,<br><em>found and given away.</em></h1>
-        <p class="hero-lede intro">I hunt down what is genuinely valuable on the open internet, verify it, and publish it free on GitHub. Then I build the tooling that makes it safe to use.</p>
-        <div class="hero-actions intro">
-          <a class="btn btn-solid" href="#work">Explore the work <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <a class="btn btn-line" href="https://github.com/ovulndeveloper" target="_blank" rel="noopener">Repositories</a>
-        </div>
-        <ul class="hero-meta intro" aria-label="What this is">
-          <li>Open source</li>
-          <li>Free to use</li>
-          <li>Local-first</li>
-        </ul>
-      </div>
-
-      <figure class="aperture intro" aria-label="OnionVuln mark: nested rings with a gap">
-        <svg viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
-          <g class="ring ring-outer">
-            <circle cx="160" cy="160" r="140" fill="none" stroke="#393327" stroke-width="1"></circle>
-            <g stroke="#d9a441" stroke-width="2">
-              <line x1="160" y1="14" x2="160" y2="26"></line>
-              <line x1="160" y1="294" x2="160" y2="306"></line>
-              <line x1="14" y1="160" x2="26" y2="160"></line>
-              <line x1="294" y1="160" x2="306" y2="160"></line>
-              <line x1="56" y1="56" x2="64" y2="64"></line>
-              <line x1="256" y1="256" x2="264" y2="264"></line>
-              <line x1="264" y1="56" x2="256" y2="64"></line>
-              <line x1="64" y1="256" x2="56" y2="264"></line>
-            </g>
-          </g>
-          <g class="ring ring-mid">
-            <circle cx="160" cy="160" r="104" fill="none" stroke="#2b261e" stroke-width="1" stroke-dasharray="2 7"></circle>
-            <path d="M 160 56 A 104 104 0 0 1 264 160" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round"></path>
-          </g>
-          <g class="ring ring-inner">
-            <circle cx="160" cy="160" r="66" fill="none" stroke="#393327" stroke-width="1"></circle>
-            <path d="M 160 94 A 66 66 0 0 0 94 160" fill="none" stroke="#f0cc86" stroke-width="1.5" stroke-linecap="round"></path>
-          </g>
-          <circle cx="160" cy="160" r="34" fill="#d9a441"></circle>
-          <circle cx="160" cy="160" r="13" fill="#0b0a08"></circle>
-          <circle cx="153" cy="152" r="4" fill="#f7e6bf" opacity=".85"></circle>
-          <line x1="160" y1="14" x2="160" y2="306" stroke="#26221b" stroke-width="1" stroke-dasharray="1 6"></line>
-          <line x1="14" y1="160" x2="306" y2="160" stroke="#26221b" stroke-width="1" stroke-dasharray="1 6"></line>
-        </svg>
-        <figcaption><span>fig. 01</span> the useful-signal aperture · est. 2026</figcaption>
-      </figure>
-    </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Open source</span><b>✳</b><span>Useful by default</span><b>✳</b><span>Local-first</span><b>✳</b><span>Defensive security</span><b>✳</b><span>Free to use</span><b>✳</b><span>Built in public</span><b>✳</b>
-        <span>Open source</span><b>✳</b><span>Useful by default</span><b>✳</b><span>Local-first</span><b>✳</b><span>Defensive security</span><b>✳</b><span>Free to use</span><b>✳</b><span>Built in public</span><b>✳</b>
-      </div>
+      <button class="desk-icon" type="button" data-open="projects">
+        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-folder"></use></svg>
+        <span>projects/</span>
+      </button>
+      <button class="desk-icon" type="button" data-open="research">
+        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-compass"></use></svg>
+        <span>research.log</span>
+      </button>
+      <button class="desk-icon" type="button" data-open="terminal">
+        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-terminal"></use></svg>
+        <span>terminal</span>
+      </button>
+      <button class="desk-icon" type="button" data-open="links">
+        <svg class="icon" width="28" height="28" aria-hidden="true"><use href="#i-link"></use></svg>
+        <span>links.txt</span>
+      </button>
     </div>
 
-    <section class="section wrap" id="work" aria-labelledby="work-title">
-      <header class="section-head reveal">
-        <p class="section-num">01 / Selected work</p>
-        <h2 id="work-title">Tools with a job to do.</h2>
-        <p class="section-lede">Small, focused, defensive software for people who handle sensitive data. Everything is free to use and runs where your data already is.</p>
-      </header>
+    <div class="windows" id="windows">
 
-      <div class="grid">
-        <article class="card card-feature reveal" style="--i:0">
-          <div class="card-head">
-            <span class="card-index">01</span>
-            <span class="card-icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-image"></use></svg></span>
-            <span class="chip">Desktop · private source</span>
+      <!-- about -->
+      <section class="window" id="win-about" data-window="about" data-title="about.txt" role="dialog" aria-labelledby="t-about" tabindex="-1" hidden>
+        <header class="titlebar">
+          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-file"></use></svg>
+          <h2 class="t-title" id="t-about">about.txt</h2>
+          <div class="t-controls">
+            <button type="button" data-action="minimize" aria-label="Minimise about">–</button>
+            <button type="button" data-action="maximize" aria-label="Maximise about">□</button>
+            <button type="button" data-action="close" aria-label="Close about">×</button>
           </div>
-          <h3>PixVelo Studio</h3>
-          <p class="card-kicker">Image processing and optimization toolkit</p>
-          <p class="card-desc">Compression, conversion, batch queues, cropping and before/after previews in one desktop application. Built for people who move a lot of images and care about the bytes.</p>
-          <ul class="card-list">
-            <li>JPEG, PNG, WebP, AVIF, TIFF, BMP, ICO, PDF, GIF, TGA, RAW, HEIC, DICOM, TINIX</li>
-            <li>Queue-based batch processing with Lanczos3 rendering</li>
-            <li>Pixel-difference preview, crop presets, dark mode, keyboard shortcuts</li>
-          </ul>
-          <div class="card-links">
-            <a class="link" href="https://ovulndeveloper.github.io/ovulndeveloper/#products">Product page <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--i:1">
-          <div class="card-head">
-            <span class="card-index">02</span>
-            <span class="card-icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-lens"></use></svg></span>
-            <span class="chip chip-live">Live</span>
-          </div>
-          <h3>PHISHLENS</h3>
-          <p class="card-kicker">URL threat inspector</p>
-          <p class="card-desc">Splits a URL into its real parts, decodes lookalike hosts and explains every phishing signal with a 0–100 score. It never fetches the address you paste.</p>
-          <ul class="card-tags"><li>JavaScript</li><li>No backend</li><li>Batch mode</li></ul>
-          <div class="card-links">
-            <a class="link" href="https://apt-6.github.io/phishlens/">Open site <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-            <a class="link link-quiet" href="https://github.com/apt-6/phishlens">Source</a>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--i:2">
-          <div class="card-head">
-            <span class="card-index">03</span>
-            <span class="card-icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-compass"></use></svg></span>
-            <span class="chip chip-live">Live</span>
-          </div>
-          <h3>ATLAS</h3>
-          <p class="card-kicker">Security research directory</p>
-          <p class="card-desc">A searchable index of OSINT, threat-intelligence, dark-web monitoring and privacy resources. Reviewed submissions, duplicate detection and deep-linkable filters.</p>
-          <ul class="card-tags"><li>JavaScript</li><li>Python</li><li>GitHub Pages</li></ul>
-          <div class="card-links">
-            <a class="link" href="https://apt-6.github.io/atlas/">Open site <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-            <a class="link link-quiet" href="https://github.com/apt-6/atlas">Source</a>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--i:3">
-          <div class="card-head">
-            <span class="card-index">04</span>
-            <span class="card-icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
-            <span class="chip chip-live">Live</span>
-          </div>
-          <h3>Browser toolbox</h3>
-          <p class="card-kicker">Four privacy tools, no install</p>
-          <p class="card-desc">masklog redacts secrets in logs, linkclean strips tracking from URLs, jsonfmt formats JSON, passgen makes strong passwords. All four run in the browser and upload nothing.</p>
-          <ul class="card-tags"><li>JavaScript</li><li>Offline-ready</li><li>PWA</li></ul>
-          <div class="card-links">
-            <a class="link" href="https://apt-6.github.io/tools/">Open site <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-            <a class="link link-quiet" href="https://github.com/apt-6/tools">Source</a>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--i:4">
-          <div class="card-head">
-            <span class="card-index">05</span>
-            <span class="card-icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-shield"></use></svg></span>
-            <span class="chip">CLI · tested</span>
-          </div>
-          <h3>masklog</h3>
-          <p class="card-kicker">Secret and PII masking for logs</p>
-          <p class="card-desc">Detects keys, tokens and personal data in files and logs, and masks them before you share anything. Usable as a command-line tool or in the browser.</p>
-          <ul class="card-tags"><li>Python</li><li>Unit tested</li><li>CI</li></ul>
-          <div class="card-links">
-            <a class="link" href="https://github.com/apt-6/masklog">Source <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-            <a class="link link-quiet" href="https://apt-6.github.io/tools/#masklog">Try in browser</a>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--i:5">
-          <div class="card-head">
-            <span class="card-index">06</span>
-            <span class="card-icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-link"></use></svg></span>
-            <span class="chip">CLI · tested</span>
-          </div>
-          <h3>linkclean</h3>
-          <p class="card-kicker">URL cleaning before sharing</p>
-          <p class="card-desc">Removes tracking parameters and redacts embedded secrets from URLs, so a link you forward carries only what it needs to.</p>
-          <ul class="card-tags"><li>Python</li><li>Unit tested</li><li>CI</li></ul>
-          <div class="card-links">
-            <a class="link" href="https://github.com/apt-6/linkclean">Source <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-            <a class="link link-quiet" href="https://apt-6.github.io/tools/#linkclean">Try in browser</a>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--i:6">
-          <div class="card-head">
-            <span class="card-index">07</span>
-            <span class="card-icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-layers"></use></svg></span>
-            <span class="chip">Open source</span>
-          </div>
-          <h3>confusionguard</h3>
-          <p class="card-kicker">Dependency risk scanner</p>
-          <p class="card-desc">Checks npm and PyPI manifests for dependency-confusion and typosquat exposure before they end up in your build.</p>
-          <ul class="card-tags"><li>Python</li><li>Supply chain</li></ul>
-          <div class="card-links">
-            <a class="link" href="https://github.com/ovulndeveloper/confusionguard">Source <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          </div>
-        </article>
-      </div>
-
-      <p class="grid-footer reveal">
-        <a class="link" href="https://github.com/ovulndeveloper?tab=repositories">All repositories on GitHub <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      </p>
-    </section>
-
-    <section class="section section-alt" id="research" aria-labelledby="research-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="section-num">02 / Research</p>
-          <h2 id="research-title">Find what's valuable. Give it away.</h2>
-          <p class="section-lede">My research aim is simple: find valuable things on the internet and provide them free on GitHub. Not a link dump — a verified, de-duplicated, documented index that anyone can reuse.</p>
         </header>
+        <div class="window-body about-body">
+          <p class="file-meta">// about.txt · edited 2026</p>
+          <h2 class="win-h">OnionVuln<span class="amber">.</span></h2>
+          <p class="lead">Independent developer. I find what is valuable on the internet and give it away free on GitHub.</p>
+          <p>I build small, focused, defensive software for people who handle sensitive data: tools that run where your data already is, do one job well, and show their working.</p>
+          <p>My work runs from desktop applications to browser-based security utilities, published under <a href="https://github.com/apt-6">OnionVuln-Ai</a>. Everything here is original work.</p>
+          <dl class="facts">
+            <div><dt>handle</dt><dd>ovulndeveloper</dd></div>
+            <div><dt>org</dt><dd>apt-6 / OnionVuln-Ai</dd></div>
+            <div><dt>focus</dt><dd>security tooling · desktop apps</dd></div>
+            <div><dt>license</dt><dd>open source · free to use</dd></div>
+          </dl>
+        </div>
+      </section>
 
-        <div class="research-grid">
-          <ol class="method">
-            <li class="reveal" style="--i:0">
-              <span class="method-num">01</span>
-              <h3>Collect</h3>
-              <p>Public indexes, GitHub topic searches and curated lists, gathered by category rather than by chance.</p>
+      <!-- projects -->
+      <section class="window" id="win-projects" data-window="projects" data-title="projects/" role="dialog" aria-labelledby="t-projects" tabindex="-1" hidden>
+        <header class="titlebar">
+          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-folder"></use></svg>
+          <h2 class="t-title" id="t-projects">projects/</h2>
+          <div class="t-controls">
+            <button type="button" data-action="minimize" aria-label="Minimise projects">–</button>
+            <button type="button" data-action="maximize" aria-label="Maximise projects">□</button>
+            <button type="button" data-action="close" aria-label="Close projects">×</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <div class="filter-bar">
+            <label class="filter-label" for="project-filter">filter</label>
+            <input id="project-filter" type="text" placeholder="phish, atlas, cli, python…" autocomplete="off" spellcheck="false">
+            <span class="filter-count" id="filter-count" aria-live="polite"></span>
+          </div>
+
+          <ul class="project-index" id="project-index">
+            <li class="project" data-search="phishlens url threat inspector phishing web tool javascript">
+              <div class="pi-head"><span class="pi-num">01</span><a class="pi-name" href="https://apt-6.github.io/phishlens/">PHISHLENS</a><span class="pi-tag">web tool</span></div>
+              <p class="pi-desc">URL threat inspector: lookalike hosts, typosquats, userinfo tricks, batch mode.</p>
+              <p class="pi-links"><a href="https://apt-6.github.io/phishlens/">site ↗</a><a href="https://github.com/apt-6/phishlens">source</a></p>
             </li>
-            <li class="reveal" style="--i:1">
-              <span class="method-num">02</span>
-              <h3>Verify</h3>
-              <p>Canonical URLs, reachable hosts, no credentials, no private addresses. PHISHLENS checks the structure of every link.</p>
+            <li class="project" data-search="atlas directory osint threat intelligence dark web privacy search python javascript">
+              <div class="pi-head"><span class="pi-num">02</span><a class="pi-name" href="https://apt-6.github.io/atlas/">ATLAS</a><span class="pi-tag">directory</span></div>
+              <p class="pi-desc">Searchable index of OSINT, threat-intelligence and privacy resources, with reviewed submissions.</p>
+              <p class="pi-links"><a href="https://apt-6.github.io/atlas/">site ↗</a><a href="https://github.com/apt-6/atlas">source</a></p>
             </li>
-            <li class="reveal" style="--i:2">
-              <span class="method-num">03</span>
-              <h3>De-duplicate</h3>
-              <p>Scheme, trailing slashes and tracking parameters are ignored, so one resource is one entry.</p>
+            <li class="project" data-search="toolbox masklog linkclean jsonfmt passgen privacy web tool javascript">
+              <div class="pi-head"><span class="pi-num">03</span><a class="pi-name" href="https://apt-6.github.io/tools/">TOOLBOX</a><span class="pi-tag">web tools</span></div>
+              <p class="pi-desc">masklog, linkclean, jsonfmt and passgen in one page. Nothing is uploaded.</p>
+              <p class="pi-links"><a href="https://apt-6.github.io/tools/">site ↗</a><a href="https://github.com/apt-6/tools">source</a></p>
             </li>
-            <li class="reveal" style="--i:3">
-              <span class="method-num">04</span>
-              <h3>Document</h3>
-              <p>Category, type, one-line description, source and review date for every entry.</p>
+            <li class="project" data-search="masklog cli python secrets pii logs">
+              <div class="pi-head"><span class="pi-num">04</span><a class="pi-name" href="https://github.com/apt-6/masklog">MASKLOG</a><span class="pi-tag">cli</span></div>
+              <p class="pi-desc">Detects and masks secrets and PII in files and logs before you share them.</p>
+              <p class="pi-links"><a href="https://github.com/apt-6/masklog">source</a><a href="https://apt-6.github.io/tools/#masklog">try it ↗</a></p>
             </li>
-            <li class="reveal" style="--i:4">
-              <span class="method-num">05</span>
-              <h3>Publish</h3>
-              <p>Free, static, no accounts, no tracking. The dataset is plain JSON so anyone can build on it.</p>
+            <li class="project" data-search="linkclean cli python url tracking">
+              <div class="pi-head"><span class="pi-num">05</span><a class="pi-name" href="https://github.com/apt-6/linkclean">LINKCLEAN</a><span class="pi-tag">cli</span></div>
+              <p class="pi-desc">Strips tracking parameters and redacts secrets from URLs before sharing.</p>
+              <p class="pi-links"><a href="https://github.com/apt-6/linkclean">source</a><a href="https://apt-6.github.io/tools/#linkclean">try it ↗</a></p>
             </li>
+            <li class="project" data-search="confusionguard python supply chain dependency confusion typosquat cli">
+              <div class="pi-head"><span class="pi-num">06</span><a class="pi-name" href="https://github.com/ovulndeveloper/confusionguard">CONFUSIONGUARD</a><span class="pi-tag">cli</span></div>
+              <p class="pi-desc">Dependency-confusion and typosquat risk scanner for npm and PyPI manifests.</p>
+              <p class="pi-links"><a href="https://github.com/ovulndeveloper/confusionguard">source</a></p>
+            </li>
+            <li class="project" data-search="pixvelo desktop image compression conversion opencv python">
+              <div class="pi-head"><span class="pi-num">07</span><span class="pi-name is-private">PIXVELO</span><span class="pi-tag">desktop</span></div>
+              <p class="pi-desc">Image compression, conversion, batch queues, cropping and previews. Private source.</p>
+              <p class="pi-links"><a href="https://ovulndeveloper.github.io/ovulndeveloper/#products">product page ↗</a></p>
+            </li>
+            <li class="project" data-search="darkweb monitor research dataset urls osint">
+              <div class="pi-head"><span class="pi-num">08</span><a class="pi-name" href="https://github.com/ovulndeveloper/darkweb-monitor-research">DARKWEB-MONITOR-RESEARCH</a><span class="pi-tag">dataset</span></div>
+              <p class="pi-desc">The URL and directory listing behind ATLAS. No code, no payloads.</p>
+              <p class="pi-links"><a href="https://github.com/ovulndeveloper/darkweb-monitor-research">source</a></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- research -->
+      <section class="window" id="win-research" data-window="research" data-title="research.log" role="dialog" aria-labelledby="t-research" tabindex="-1" hidden>
+        <header class="titlebar">
+          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-compass"></use></svg>
+          <h2 class="t-title" id="t-research">research.log</h2>
+          <div class="t-controls">
+            <button type="button" data-action="minimize" aria-label="Minimise research">–</button>
+            <button type="button" data-action="maximize" aria-label="Maximise research">□</button>
+            <button type="button" data-action="close" aria-label="Close research">×</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <p class="file-meta">// research.log · public URLs only</p>
+          <blockquote class="pull">“Find what's valuable. Verify it. Give it away.”</blockquote>
+          <p class="research-note">My research aim is to find valuable things on the internet and provide them free on GitHub. Not a link dump: a verified, de-duplicated, documented index anyone can reuse.</p>
+
+          <ol class="log">
+            <li><span class="ok">[OK]</span><div><b>collect</b><p>Public indexes, GitHub topic searches and curated lists, gathered by category.</p></div></li>
+            <li><span class="ok">[OK]</span><div><b>verify</b><p>Canonical URLs, reachable hosts, no credentials, no private addresses. PHISHLENS checks every link's structure.</p></div></li>
+            <li><span class="ok">[OK]</span><div><b>de-duplicate</b><p>Scheme, trailing slashes and tracking parameters are ignored: one resource, one entry.</p></div></li>
+            <li><span class="ok">[OK]</span><div><b>document</b><p>Category, type, one-line description, source and review date for each entry.</p></div></li>
+            <li><span class="ok">[OK]</span><div><b>publish</b><p>Free, static, no accounts, no tracking. The dataset is plain JSON.</p></div></li>
           </ol>
 
-          <aside class="research-aside reveal" style="--i:2">
-            <h3>What comes out of it</h3>
-            <ul class="output-list">
-              <li>
-                <a href="https://apt-6.github.io/atlas/">
-                  <span><b>ATLAS</b><small>Searchable web directory</small></span>
-                  <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"></use></svg>
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/ovulndeveloper/darkweb-monitor-research">
-                  <span><b>darkweb-monitor-research</b><small>URL and directory listing, no code</small></span>
-                  <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"></use></svg>
-                </a>
-              </li>
-              <li>
-                <a href="https://apt-6.github.io/phishlens/">
-                  <span><b>PHISHLENS</b><small>Link verification tool</small></span>
-                  <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"></use></svg>
-                </a>
-              </li>
-            </ul>
-            <p class="aside-note">Public URLs only. No leaked personal data. Inclusion in the index is not an endorsement.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="toolkit" aria-labelledby="toolkit-title">
-      <header class="section-head reveal">
-        <p class="section-num">03 / Toolkit</p>
-        <h2 id="toolkit-title">What I build with.</h2>
-      </header>
-      <dl class="toolkit">
-        <div class="reveal" style="--i:0">
-          <dt>Languages</dt>
-          <dd>Python · JavaScript · HTML · CSS</dd>
-        </div>
-        <div class="reveal" style="--i:1">
-          <dt>Runtime &amp; tooling</dt>
-          <dd>Node.js · Git · GitHub Actions · Linux</dd>
-        </div>
-        <div class="reveal" style="--i:2">
-          <dt>Media &amp; data</dt>
-          <dd>OpenCV · Pillow · JSON · Zstandard</dd>
-        </div>
-        <div class="reveal" style="--i:3">
-          <dt>Interfaces</dt>
-          <dd>Hand-written CSS · SVG · accessible HTML</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="section wrap" id="about" aria-labelledby="about-title">
-      <div class="about-grid">
-        <header class="section-head reveal">
-          <p class="section-num">04 / About</p>
-          <h2 id="about-title">OnionVuln.</h2>
-          <p class="section-lede">Independent developer working under <a href="https://github.com/apt-6">OnionVuln-Ai</a>, an organization for open, defensive security tooling.</p>
-        </header>
-        <div class="about-copy">
-          <p class="reveal">I like software that is small, private and honest: tools that run where your data already is, do one job well, and show their working. Most of what I publish is free because the most useful things I have learned came from things other people gave away.</p>
-          <p class="reveal">My interests run through desktop application engineering, software architecture, performance, reverse engineering and security research. The thread connecting them is curiosity about how systems really behave once you look closely.</p>
-          <ul class="principles">
-            <li class="reveal" style="--i:0"><b>Local-first</b><span>Tools run on your machine or in your browser. Your data does not leave it.</span></li>
-            <li class="reveal" style="--i:1"><b>Defensive</b><span>Detection and protection, not exploitation.</span></li>
-            <li class="reveal" style="--i:2"><b>Original</b><span>Original code and research only, never published personal data.</span></li>
-            <li class="reveal" style="--i:3"><b>Responsible</b><span>Security issues are reported privately and fixed in the open.</span></li>
+          <h3 class="win-h3">outputs</h3>
+          <ul class="output-list">
+            <li><a href="https://apt-6.github.io/atlas/"><span><b>ATLAS</b><small>searchable web directory</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+            <li><a href="https://github.com/ovulndeveloper/darkweb-monitor-research"><span><b>darkweb-monitor-research</b><small>URL and directory listing</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+            <li><a href="https://apt-6.github.io/phishlens/"><span><b>PHISHLENS</b><small>link verification tool</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
           </ul>
+          <p class="fine">Public URLs only · no leaked personal data · inclusion is not an endorsement.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner reveal">
-        <p class="section-num">05 / Contact</p>
-        <h2 id="contact-title">Everything is public.</h2>
-        <p class="contact-lede">Source, issues and the research index are on GitHub. No email forms, no trackers.</p>
-        <div class="contact-links">
-          <a class="btn btn-solid" href="https://github.com/ovulndeveloper" target="_blank" rel="noopener">ovulndeveloper <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <a class="btn btn-line" href="https://github.com/apt-6" target="_blank" rel="noopener">OnionVuln-Ai</a>
-          <a class="btn btn-line" href="https://onionvuln.github.io" target="_blank" rel="noopener">onionvuln.github.io</a>
+      <!-- terminal -->
+      <section class="window window-term" id="win-terminal" data-window="terminal" data-title="terminal" role="dialog" aria-labelledby="t-terminal" tabindex="-1" hidden>
+        <header class="titlebar">
+          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-terminal"></use></svg>
+          <h2 class="t-title" id="t-terminal">ov@apt-6: ~</h2>
+          <div class="t-controls">
+            <button type="button" data-action="minimize" aria-label="Minimise terminal">–</button>
+            <button type="button" data-action="maximize" aria-label="Maximise terminal">□</button>
+            <button type="button" data-action="close" aria-label="Close terminal">×</button>
+          </div>
+        </header>
+        <div class="window-body term-body">
+          <div class="term-out" id="term-out" aria-live="polite" aria-label="Terminal output">
+            <p class="term-row">OnionVuln shell 1.0 · type <b>help</b> for commands</p>
+          </div>
+          <form class="term-line" id="term-form">
+            <label class="sr-only" for="term-input">Terminal command</label>
+            <span class="term-prompt" aria-hidden="true">ov@apt-6:~$</span>
+            <input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </form>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <p>© <span id="year">2026</span> OnionVuln · Built by hand.</p>
-      <p class="footer-note">No cookies, no analytics, no third-party requests.</p>
+      <!-- links -->
+      <section class="window" id="win-links" data-window="links" data-title="links.txt" role="dialog" aria-labelledby="t-links" tabindex="-1" hidden>
+        <header class="titlebar">
+          <svg class="t-icon" width="15" height="15" aria-hidden="true"><use href="#i-link"></use></svg>
+          <h2 class="t-title" id="t-links">links.txt</h2>
+          <div class="t-controls">
+            <button type="button" data-action="minimize" aria-label="Minimise links">–</button>
+            <button type="button" data-action="maximize" aria-label="Maximise links">□</button>
+            <button type="button" data-action="close" aria-label="Close links">×</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <p class="file-meta">// links.txt · everything is public</p>
+          <ul class="link-list">
+            <li><a href="https://github.com/ovulndeveloper"><span><b>github.com/ovulndeveloper</b><small>code, issues, discussions</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+            <li><a href="https://github.com/apt-6"><span><b>github.com/apt-6</b><small>OnionVuln-Ai organization</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+            <li><a href="https://onionvuln.github.io"><span><b>onionvuln.github.io</b><small>project site</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+            <li><a href="https://apt-6.github.io/tools/"><span><b>Browser toolbox</b><small>four private tools</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+            <li><a href="https://apt-6.github.io/phishlens/"><span><b>PHISHLENS</b><small>URL threat inspector</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+            <li><a href="https://apt-6.github.io/atlas/"><span><b>ATLAS</b><small>security research directory</small></span><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+          </ul>
+          <p class="fine">No email forms, no trackers. Open an issue on GitHub.</p>
+        </div>
+      </section>
     </div>
-  </footer>
+
+    <p class="sticky-note" aria-hidden="true">no telemetry.<br>ever.</p>
+  </div>
+
+  <!-- ---------------------------------------------------------- taskbar -->
+  <div class="taskbar">
+    <button class="start-button" id="start-button" type="button" aria-expanded="false" aria-controls="start-menu">OV<span>.</span></button>
+    <div class="start-menu" id="start-menu" hidden>
+      <p class="start-title">ONIONVULN · MENU</p>
+      <button type="button" class="start-item" data-open="about"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-file"></use></svg> about.txt</button>
+      <button type="button" class="start-item" data-open="projects"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-folder"></use></svg> projects/</button>
+      <button type="button" class="start-item" data-open="research"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-compass"></use></svg> research.log</button>
+      <button type="button" class="start-item" data-open="terminal"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-terminal"></use></svg> terminal</button>
+      <button type="button" class="start-item" data-open="links"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-link"></use></svg> links.txt</button>
+      <p class="start-foot">no updates pending · always free</p>
+    </div>
+    <div class="task-windows" id="task-windows" aria-label="Open windows"></div>
+    <div class="tray">
+      <span class="tray-item tray-local" title="No network requests, no storage"><span class="tray-dot" aria-hidden="true"></span>local</span>
+      <time class="tray-clock" id="clock">--:--</time>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="nojs">
+      <h1>OnionVuln</h1>
+      <p>The desktop needs JavaScript. The work is all still one click away:</p>
+      <ul>
+        <li><a href="https://github.com/ovulndeveloper">GitHub profile</a></li>
+        <li><a href="https://github.com/apt-6">OnionVuln-Ai organization</a></li>
+        <li><a href="https://apt-6.github.io/tools/">Browser toolbox</a></li>
+        <li><a href="https://apt-6.github.io/phishlens/">PHISHLENS URL inspector</a></li>
+        <li><a href="https://apt-6.github.io/atlas/">ATLAS research directory</a></li>
+      </ul>
+    </div>
+  </noscript>
 
   <script src="assets/app.js"></script>
 </body>
