@@ -27,19 +27,7 @@ function shot(page, name) {
 
 async function boot(page) {
   await page.goto(BASE, { waitUntil: "networkidle" });
-  try {
-    await page.waitForSelector("#boot", { state: "hidden", timeout: 10000 });
-  } catch (error) {
-    const state = await page.evaluate(() => ({
-      lines: document.getElementById("boot-log").children.length,
-      className: document.getElementById("boot").className,
-      hidden: document.getElementById("boot").hidden,
-      visibility: document.visibilityState,
-      hasCanvas: Boolean(document.getElementById("scene"))
-    }));
-    console.log("BOOT DEBUG", JSON.stringify(state));
-    throw error;
-  }
+  await page.waitForSelector("#scene", { state: "visible", timeout: 10000 });
   await page.waitForSelector("#win-about", { state: "hidden", timeout: 3000 }).catch(() => {});
 }
 
@@ -59,7 +47,6 @@ async function boot(page) {
 
   await boot(page);
 
-  check("boot screen dismissed", await page.locator("#boot").isHidden());
   check("WebGL canvas is visible", await page.locator("#scene").isVisible());
   check(
     "WebGL context exists",
@@ -168,8 +155,8 @@ async function boot(page) {
   });
   const rpage = await reduced.newPage();
   await rpage.goto(BASE, { waitUntil: "networkidle" });
-  await rpage.waitForSelector("#boot", { state: "hidden", timeout: 15000 });
-  check("reduced motion skips the boot delay", true);
+  await rpage.waitForSelector("#scene", { state: "visible", timeout: 15000 });
+  check("reduced motion still renders the 3D scene", await rpage.locator("#scene").isVisible());
   check(
     "reduced motion is detected",
     await rpage.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)

@@ -5,6 +5,8 @@ accessible text version. Served at **https://ovulndeveloper.github.io/** from
 `main` (repository root).
 
 - Hand-written HTML, CSS and JavaScript. No framework, no build step.
+- A **3D profile card** in the about window: the mascot portrait tilts toward the
+  pointer and links the organizations (apt-6, 75ocial, rook-mei, urldate).
 - The 3D room uses a **vendored** copy of [Three.js](https://threejs.org) r160
   (MIT, see `assets/vendor/three/LICENSE`) imported as an ES module. No CDN,
   no runtime dependency.

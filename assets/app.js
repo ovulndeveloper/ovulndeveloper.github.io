@@ -1,7 +1,7 @@
 /*
  * app.js — UI layer for the OnionVuln 3D workstation.
  *
- * Boot sequence, overlay windows, the terminal, the project filter and text
+ * Room boot, overlay windows, the terminal, the project filter and text
  * mode. The 3D scene lives in room.js. No network, no storage.
  */
 import { createRoom } from "./room.js";
@@ -16,18 +16,7 @@ function isTyping(element) {
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || element.isContentEditable;
 }
 
-// --------------------------------------------------------------------- boot
-const boot = document.getElementById("boot");
-const bootLog = document.getElementById("boot-log");
-const bootLines = [
-  "ONIONVULN SYSTEMS · 3D workstation",
-  "webgl context ............ OK",
-  "load vendored three.js ... OK",
-  "build room ............... OK",
-  "start renderer ........... OK"
-];
-let bootDone = false;
-let bootTimer = null;
+// ------------------------------------------------------------------ 3D room
 let room = null;
 let roomStarted = false;
 
@@ -45,55 +34,13 @@ function startRoom() {
   }
 }
 
-function endBoot() {
-  if (bootDone || !boot) return;
-  bootDone = true;
-  if (bootTimer) window.clearInterval(bootTimer);
-  boot.classList.add("is-done");
-  boot.removeEventListener("click", endBoot);
-  document.removeEventListener("keydown", onBootKey);
-  window.setTimeout(() => {
-    boot.hidden = true;
-    startRoom();
-  }, reduceMotion ? 0 : 380);
-}
-
-function onBootKey() {
-  endBoot();
-}
-
-if (boot) {
-  if (reduceMotion) {
-    endBoot();
-  } else {
-    let lineIndex = 0;
-    bootTimer = window.setInterval(() => {
-      if (lineIndex >= bootLines.length) {
-        window.clearInterval(bootTimer);
-        window.setTimeout(endBoot, 320);
-        return;
-      }
-      const line = document.createElement("div");
-      if (lineIndex === bootLines.length - 1) {
-        const ok = document.createElement("span");
-        ok.className = "ok";
-        ok.textContent = "[ OK ] ";
-        line.appendChild(ok);
-      }
-      line.appendChild(document.createTextNode(bootLines[lineIndex]));
-      bootLog.appendChild(line);
-      lineIndex += 1;
-    }, 180);
-    boot.addEventListener("click", endBoot);
-    document.addEventListener("keydown", onBootKey);
-  }
-}
-
-// ------------------------------------------------------------------ 3D room
 const canvas = document.getElementById("scene");
 const labels = document.querySelectorAll(".hotspot");
 const fallback = document.getElementById("fallback");
 const textButton = document.getElementById("text-mode");
+startRoom();
+
+
 
 // ------------------------------------------------------------------ windows
 const scrim = document.getElementById("scrim");
@@ -359,3 +306,70 @@ document.addEventListener("keydown", (event) => {
     if (filter) filter.focus();
   }
 });
+
+// ------------------------------------------------------ cursor + 3D tilt
+// A soft ring follows the pointer, and the profile card tilts toward it.
+// Both are pointer-only effects: touch screens and reduced motion skip them.
+const finePointer = window.matchMedia
+  ? window.matchMedia("(pointer: fine)").matches
+  : false;
+
+const cursorEl = document.getElementById("cursor");
+if (cursorEl && finePointer && !reduceMotion) {
+  let targetX = -100;
+  let targetY = -100;
+  let curX = -100;
+  let curY = -100;
+
+  document.addEventListener("pointermove", (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+    cursorEl.classList.add("is-on");
+  }, { passive: true });
+
+  document.addEventListener("pointerover", (event) => {
+    const target = event.target;
+    const hit = target && target.closest
+      ? target.closest("a, button, input, textarea, select, .hotspot")
+      : null;
+    cursorEl.classList.toggle("is-big", Boolean(hit));
+  }, { passive: true });
+
+  const follow = () => {
+    curX += (targetX - curX) * 0.22;
+    curY += (targetY - curY) * 0.22;
+    cursorEl.style.transform = "translate3d(" + curX.toFixed(1) + "px," + curY.toFixed(1) + "px,0)";
+    window.requestAnimationFrame(follow);
+  };
+  window.requestAnimationFrame(follow);
+}
+
+const profileCard = document.getElementById("profile-card");
+if (profileCard && finePointer && !reduceMotion) {
+  profileCard.addEventListener("pointermove", (event) => {
+    const rect = profileCard.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    profileCard.style.setProperty("--rx", (py * -9).toFixed(2) + "deg");
+    profileCard.style.setProperty("--ry", (px * 13).toFixed(2) + "deg");
+    profileCard.style.setProperty("--mx", ((px + 0.5) * 100).toFixed(1) + "%");
+    profileCard.style.setProperty("--my", ((py + 0.5) * 100).toFixed(1) + "%");
+  });
+  profileCard.addEventListener("pointerleave", () => {
+    profileCard.style.setProperty("--rx", "0deg");
+    profileCard.style.setProperty("--ry", "0deg");
+    profileCard.style.setProperty("--mx", "50%");
+    profileCard.style.setProperty("--my", "50%");
+  });
+}
+
+// The floating mascot leans toward the pointer across the whole page.
+const mascot = document.getElementById("mascot");
+if (mascot && finePointer && !reduceMotion) {
+  document.addEventListener("pointermove", (event) => {
+    const nx = event.clientX / window.innerWidth - 0.5;
+    const ny = event.clientY / window.innerHeight - 0.5;
+    mascot.style.setProperty("--mrx", (ny * -10).toFixed(2) + "deg");
+    mascot.style.setProperty("--mry", (nx * 16).toFixed(2) + "deg");
+  }, { passive: true });
+}

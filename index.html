@@ -31,16 +31,6 @@
 <body>
   <a class="skip" href="#fallback">Skip to text content</a>
 
-  <div class="boot" id="boot" aria-hidden="true">
-    <div class="boot-inner">
-      <p class="boot-mark">OV<span>.</span></p>
-      <p class="boot-sub">ONIONVULN SYSTEMS · 3D WORKSTATION · apt-6</p>
-      <div class="boot-log" id="boot-log"></div>
-      <div class="boot-bar"><span></span></div>
-      <p class="boot-hint">click or press any key to skip</p>
-    </div>
-  </div>
-
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
@@ -91,6 +81,21 @@
           <div><dt>focus</dt><dd>security tooling · desktop apps</dd></div>
           <div><dt>license</dt><dd>open source · free to use</dd></div>
         </dl>
+        <div class="profile-card" id="profile-card">
+          <div class="profile-frame">
+            <img src="assets/mascot.jpg" alt="3D portrait of the OnionVuln mascot" width="359" height="640" loading="lazy" decoding="async">
+          </div>
+          <div class="profile-meta">
+            <p class="profile-kicker">// profile.card · 3d</p>
+            <p class="profile-line">builder · researcher · security tooling</p>
+            <ul class="org-list" aria-label="Organizations">
+              <li><a href="https://github.com/apt-6">apt-6</a></li>
+              <li><a href="https://github.com/75ocial">75ocial</a></li>
+              <li><a href="https://github.com/rook-mei">rook-mei</a></li>
+              <li><a href="https://github.com/urldate">urldate</a></li>
+            </ul>
+          </div>
+        </div>
         <p class="credits">ovulndeveloper · onionvuln · ai powered by onionvuln</p>
       </div>
     </section>
@@ -216,6 +221,9 @@
         <ul class="link-list">
           <li><a href="https://github.com/ovulndeveloper"><span><b>github.com/ovulndeveloper</b><small>code, issues, discussions</small></span><span aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/apt-6"><span><b>github.com/apt-6</b><small>OnionVuln-Ai organization</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/75ocial"><span><b>github.com/75ocial</b><small>organization · projects</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/rook-mei"><span><b>github.com/rook-mei</b><small>organization · projects</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/urldate"><span><b>github.com/urldate</b><small>organization · projects</small></span><span aria-hidden="true">↗</span></a></li>
           <li><a href="https://onionvuln.github.io"><span><b>onionvuln.github.io</b><small>project site</small></span><span aria-hidden="true">↗</span></a></li>
           <li><a href="https://apt-6.github.io/tools/"><span><b>Browser toolbox</b><small>four private tools</small></span><span aria-hidden="true">↗</span></a></li>
           <li><a href="https://apt-6.github.io/phishlens/"><span><b>PHISHLENS</b><small>URL threat inspector</small></span><span aria-hidden="true">↗</span></a></li>
@@ -250,6 +258,9 @@
       <ul class="doc-list">
         <li><a href="https://github.com/ovulndeveloper">github.com/ovulndeveloper</a></li>
         <li><a href="https://github.com/apt-6">github.com/apt-6</a></li>
+        <li><a href="https://github.com/75ocial">github.com/75ocial</a></li>
+        <li><a href="https://github.com/rook-mei">github.com/rook-mei</a></li>
+        <li><a href="https://github.com/urldate">github.com/urldate</a></li>
         <li><a href="https://onionvuln.github.io">onionvuln.github.io</a></li>
       </ul>
 
@@ -265,6 +276,9 @@
       <ul>
         <li><a href="https://github.com/ovulndeveloper">GitHub profile</a></li>
         <li><a href="https://github.com/apt-6">OnionVuln-Ai organization</a></li>
+        <li><a href="https://github.com/75ocial">75ocial organization</a></li>
+        <li><a href="https://github.com/rook-mei">rook-mei organization</a></li>
+        <li><a href="https://github.com/urldate">urldate organization</a></li>
         <li><a href="https://apt-6.github.io/tools/">Browser toolbox</a></li>
         <li><a href="https://apt-6.github.io/phishlens/">PHISHLENS URL inspector</a></li>
         <li><a href="https://apt-6.github.io/atlas/">ATLAS research directory</a></li>
@@ -273,6 +287,13 @@
     </div>
   </noscript>
 
-  <script type="module" src="assets/app.js"></script>
+  <div class="mascot-stage" id="mascot-stage" aria-hidden="true">
+  <div class="mascot-shadow"></div>
+  <img class="mascot" id="mascot" src="assets/mascot-cutout.png" alt="" width="252" height="348" decoding="async">
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script type="module" src="assets/app.js"></script>
 </body>
 </html>

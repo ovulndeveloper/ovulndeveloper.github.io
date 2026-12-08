@@ -85,7 +85,6 @@ def check_html() -> None:
         ('class="skip"', "skip link"),
         ('id="scene"', "WebGL canvas"),
         ('id="labels"', "3D hotspot layer"),
-        ('id="boot"', "boot screen"),
         ('id="scrim"', "modal scrim"),
         ('id="fallback"', "text mode"),
         ('id="term-input"', "terminal input"),

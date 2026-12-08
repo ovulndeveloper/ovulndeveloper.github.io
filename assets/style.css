@@ -94,57 +94,6 @@ input { font: inherit; }
     linear-gradient(180deg, rgba(4, 1, 1, .45), transparent 18%, transparent 82%, rgba(4, 1, 1, .55));
 }
 
-/* -------------------------------------------------------------------- boot */
-.boot {
-  position: fixed; inset: 0; z-index: 300;
-  display: grid; place-items: center;
-  padding: 24px;
-  background:
-    radial-gradient(900px 500px at 70% 20%, rgba(200, 67, 58, .08), transparent 60%),
-    var(--ink);
-  cursor: pointer;
-  animation: boot-fallback .01s linear 3.2s forwards;
-}
-.boot.is-done {
-  animation: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .35s var(--ease), visibility 0s .35s;
-}
-@keyframes boot-fallback { to { opacity: 0; visibility: hidden; } }
-
-.boot-inner { width: min(560px, 100%); }
-.boot-mark {
-  font-family: var(--mono); font-size: clamp(2.6rem, 7vw, 4rem);
-  font-weight: 700; letter-spacing: -.04em; line-height: 1;
-  color: var(--accent);
-}
-.boot-mark span { color: var(--paper); }
-.boot-sub {
-  margin-top: 10px;
-  font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
-  text-transform: uppercase; color: var(--faint);
-}
-.boot-log {
-  min-height: 9.5em;
-  margin: 26px 0 18px;
-  font-family: var(--mono); font-size: 12px; line-height: 1.7;
-  color: var(--muted);
-}
-.boot-log .ok { color: var(--sage); }
-.boot-bar { height: 5px; border: 1px solid var(--line-2); background: var(--ink-2); }
-.boot-bar span {
-  display: block; height: 100%; width: 0;
-  background: var(--accent);
-  animation: boot-progress 1.7s var(--ease) forwards;
-}
-@keyframes boot-progress { to { width: 100%; } }
-.boot-hint {
-  margin-top: 12px;
-  font-family: var(--mono); font-size: 9px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--faint);
-}
-
 /* --------------------------------------------------------------------- HUD */
 .hud {
   position: fixed; left: 0; right: 0; z-index: 36;
@@ -517,7 +466,169 @@ a.pi-name:hover { color: var(--accent); }
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-  .boot { animation: none; }
-  .boot-bar span { animation: none; width: 100%; }
   .window, .scrim { animation: none; }
+}
+
+/* ------------------------------------------------------------ profile card */
+.profile-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 132px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin: 20px 0 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 90% at var(--mx) var(--my), rgba(200, 67, 58, .18), transparent 62%),
+    linear-gradient(160deg, var(--panel-2), var(--ink-2));
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform .18s var(--ease), border-color .2s;
+  will-change: transform;
+}
+.profile-card:hover { border-color: var(--line-2); }
+
+.profile-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  box-shadow: 0 22px 44px -24px rgba(0, 0, 0, .95);
+  transform: translateZ(34px);
+}
+.profile-frame img { display: block; width: 100%; height: auto; }
+
+.profile-meta { transform: translateZ(18px); }
+.profile-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.profile-line {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--paper);
+}
+
+.org-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.org-list a {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent-2);
+  background: rgba(200, 67, 58, .06);
+  transition: border-color .2s, background .2s, color .2s;
+}
+.org-list a:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  background: rgba(200, 67, 58, .14);
+  color: var(--paper);
+}
+
+/* ---------------------------------------------------------------- cursor */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 600;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 1px solid var(--accent-2);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width .15s var(--ease), height .15s var(--ease), margin .15s var(--ease), opacity .2s, border-color .2s;
+}
+.cursor.is-on { opacity: .75; }
+.cursor.is-big {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-color: var(--accent);
+}
+@media (pointer: coarse) {
+  .cursor { display: none; }
+}
+
+@media (max-width: 640px) {
+  .profile-card { grid-template-columns: minmax(0, 1fr); }
+  .profile-frame { max-width: 190px; transform: none; }
+  .profile-meta { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { display: none; }
+  .profile-card { transform: none; }
+}
+
+/* -------------------------------------------------------------- mascot
+   3D boy: floats over the room, bobs gently and tilts toward the pointer,
+   keeping the site palette. */
+
+.mascot-stage {
+  position: fixed;
+  right: clamp(12px, 3vw, 48px);
+  bottom: clamp(56px, 9vh, 96px);
+  z-index: 40;
+  width: clamp(110px, 15vw, 230px);
+  perspective: 700px;
+  pointer-events: none;
+  animation: mascot-bob 7s ease-in-out infinite;
+}
+.mascot {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotateX(var(--mrx, 0deg)) rotateY(var(--mry, 0deg));
+  transition: transform .25s var(--ease);
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .55));
+}
+.mascot-shadow {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -8px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .6), transparent 72%);
+  animation: mascot-shadow 7s ease-in-out infinite;
+}
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes mascot-shadow {
+  0%, 100% { transform: scaleX(1); opacity: .8; }
+  50% { transform: scaleX(.82); opacity: .45; }
+}
+body.text-mode .mascot-stage { display: none; }
+
+@media (max-width: 720px) {
+  .mascot-stage { width: 92px; right: 10px; bottom: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-stage, .mascot-shadow { animation: none; }
+  .mascot { transition: none; transform: none; }
 }
